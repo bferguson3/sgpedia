@@ -1,0 +1,515 @@
+<html>
+
+<style>
+    body { 
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    a {
+        color: #008;
+        text-decoration: none;
+    }
+    .ninpou-box { 
+        border: 4px;
+        border-style:double;
+        margin: 5px;
+        padding: 5px;
+        
+        width: 450px;
+        height: 400px;
+    }
+    .ninpou-name { 
+        border: 4px;
+        border-style: solid;
+        padding: 5px;
+        border-color: black;
+        background-color: rgb(67, 66, 66);
+        color: white;
+        font-size: larger;
+    }
+    .ninpou-name-eng { 
+        border: 4px;
+        border-style: solid;
+        padding: 5px;
+        border-color: black;
+        background-color: rgb(67, 66, 66);
+        color: rgb(183, 183, 255);
+        font-size: larger;
+    }
+    .ninpou-desc { 
+        border: 2px;
+        border-style: double;
+        padding: 5px;
+        border-color: black;
+        background-color: white;
+        color: black;
+        height: 155px;
+        font-size: 11pt;
+        white-space: pre-line;
+    }
+    .skills-desc { 
+        border: 2px;
+        border-style: double;
+        padding: 5px;
+        border-color: black;
+        background-color: white;
+        color: black;
+        height: 40px;
+        font-size: 11pt;
+        white-space: pre-line;
+    }
+    .note-desc { 
+        border: 2px;
+        border-style: double;
+        padding: 5px;
+        border-color: black;
+        background-color: white;
+        color: black;
+        height: 95px;
+        width: 280px;
+        font-size: 11pt;
+        white-space: pre-line;
+        float: left;
+    }
+    .ninpou-type { 
+        display: inline;
+        padding-right: 10px;
+    }
+    .subheading { 
+        padding: 3px;
+        line-height: 175%;
+        border-style:solid;
+        display: inline;
+        background-color: rgb(67, 66, 66);
+        color:white;
+    }
+    .ninpou-range-amt { 
+        padding: 3px;
+        padding-right: 10px;
+        display: inline;
+    }
+    .ninpou-cost-amt { 
+        padding: 3px;
+        display: inline;
+    }
+    .nav-button { 
+		font-size: 150%;
+		font-family: 'Times New Roman', Times, serif;
+	}
+	.nav-button:hover { 
+		background-color: #f77;
+	}
+	.nav-button-selected { 
+		font-size: 150%;
+		font-family: 'Times New Roman', Times, serif;
+		background: #77f;
+		color: #fff;
+	}
+
+</style>
+<head>
+    <title>Shinobigami Enemies Jiten</title>
+</head>
+<body>
+    <center>
+        <img src="sglogo.png"/>
+        <h1>SGPedia</h1>
+        <h2>Shinobigami Enemies Jiten</h2>
+        <font size="1"><a href="mailto:sgpedia@twinngames.com">Contact</a> || <a href="https://ko-fi.com/bent86">Ko-Fi</a> || <a href="https://docs.google.com/spreadsheets/d/1i01ThWQeVlaRscHBI9RlpHZtZrX_NpG-AToT1JI8oBY/edit?usp=sharing">Google Sheets Version</a><br>
+        Last updated: Oct 12 2025</font><br><br>
+    </center>
+    <div id="navigation">
+        <center>
+            <a href="ninpo.html"><button type="button" class="nav-button">All Ninpo</button></a>
+            <a href="backgrounds.html"><button type="button" class="nav-button">Backgrounds</button></a>
+            <button type="button" class="nav-button-selected">Enemies</button>
+            <a href="regulations.html"><button type="button" class="nav-button">Regulations</button></a>
+            <a href="subclans.html"><button type="button" class="nav-button">Sub-Clan Info</button></a>
+            <a href="scenarios.html"><button type="button" class="nav-button">Scenarios</button></a>
+            <br><br>
+        </center>
+    </div>
+    <div id="controls">
+        <input type="checkbox" id="chkEnglishOnly" />Show enemies that appear in English rulebook only<br><br>
+        <input type="checkbox" id="chkPersonnel" />Show Personnel enemies<br>
+        <input type="checkbox" id="chkBeast" />Show Ninja Beast enemies <br>
+        <input type="checkbox" id="chkGenin" />Show Genin enemies<br>
+        <input type="checkbox" id="chkChunin" />Show Chunin enemies<br>
+        <input type="checkbox" id="chkJonin" />Show Jonin enemies<br>
+        <input type="checkbox" id="chkLowYouma" />Show Low-rank Youma<br>
+        <input type="checkbox" id="chkMidYouma" />Show Mid-rank Youma<br>
+        <input type="checkbox" id="chkHighYouma" />Show High-rank Youma<br>
+        <hr>
+    </div>
+    <div id="item_count">Total Enemies: </div>
+    <div id="ninpo_display"></div>
+</body>
+
+</html>
+
+<script>
+
+    const EnemyJiten = {
+	"jiten":[
+{"rank": "3", "jp": "\u9b54\u5c0e\u5e2b", "english": "Mage", "type": "Personnel", "lp": "6", "ninpo": ["Personas: [Dead]", " [Magic User]"], "skills": "Tactics / Pyromancy, Investigation, Analysis, Necromancy, Kotodama, Curses", "note": "-", "tools": ["1", "0", "0"], "tags": ["Persona", "Revised", "NeedsTL"]},
+{"rank": "3", "jp": "\u5263\u59eb", "english": "Bladess", "type": "Personnel", "lp": "6", "ninpo": [""], "skills": "", "note": "", "tools": ["1", "0", "0"], "tags": ["Persona", "Revised"]},
+{"rank": "3", "jp": "\u9854\u7121\u304d\u8005", "english": "Faceless", "type": "Personnel", "lp": "6", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "1"], "tags": ["Persona", "Revised"]},
+{"rank": "3", "jp": "\u5fa1\u524d", "english": "King", "type": "Personnel", "lp": "6", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "1", "0"], "tags": ["Persona", "Revised"]},
+{"rank": "1", "jp": "\u5b50\u4f9b", "english": "Child", "type": "Personnel", "lp": "1", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "0"], "tags": ["Persona", "Revised"]},
+{"rank": "2", "jp": "\u5bfe\u5996\u9b54\u90e8\u968a", "english": "Anti Damned Unit", "type": "Personnel", "lp": "3", "ninpo": ["(A) Close Combat / Hand to hand", " (A) Mob Combat Attack / Ballistics", " (E) Demonslayer", " (E) Reinforced Clothing (see Other)"], "skills": "Martial Arts / Apparrel, Ballistics, Hand to hand, Mercenary", "note": "Reinforced Clothing: This character may not select a Plot score above 3. However, when succeeding at an Attack, they may deal 1 additional Ranged Combat Damage to the target.", "tools": ["0", "1", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u5fc3\u970a\u5175\u5668", "english": "Bomber Sprite", "type": "Personnel", "lp": "4", "ninpo": ["(A) Close Combat / Posession", " (A) Cross Cut / Blades", " (S) Silhouette / Footwork", " (S) [Tsukumo-gami]"], "skills": "Martial Arts / Footwork, Blades, Nature, Posession", "note": "-", "tools": ["0", "0", "0"], "tags": ["", "Revised", "NeedsTL"]},
+{"rank": "3", "jp": "\u500b\u4eba\u8981\u5730", "english": "Powered Suit", "type": "Personnel", "lp": "8", "ninpo": ["(A) Close Combat / Demolitions", " (A) Ranged Combat Attack / Mercenary", " (A) Surefire / Ballistics", " (A) Malfunction / Contortionism", " (E) Fist of the Master"], "skills": "Martial Arts / Demolitions, Ballistics, Contortionism, Economics, Mercenary", "note": "-", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u62dd\u307f\u5c4b", "english": "Medium", "type": "Personnel", "lp": "3", "ninpo": ["(A) Close Combat / Survival", " (A) Ranged Combat / Necromancy", " (E) Demonslayer", " (E) Premonition (see Other)"], "skills": "Scheming / Survival, Investigation, Signals, Necromancy", "note": "Premonition: This character rolls 1D6 and uses that number as their Plot. ", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u5fa9\u8b90\u8005", "english": "Avenger", "type": "Personnel", "lp": "3", "ninpo": ["(A) Close Combat / Analysis", " (A) Mob Combat / Survival", " (S) Crushing Blow / Ropework", " (E) Blind Faith (see Other)"], "skills": "Strategy / Ropework, Survival, Cooking, Analysis", "note": "Blind Faith: This character may only use 1 or 2 as their Plot score.", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u5bfe\u5fcd\u8005\u30d8\u30ea\u30b3\u30d7\u30bf\u30fc", "english": "AH-XX Weedeater", "type": "Personnel", "lp": "4", "ninpo": ["(A) Close Combat / Pyromancy", " (A) Blast / Pyromancy", " (A) Surefire / Ballistics", " (E) ANM (see Other)"], "skills": "Technology / Pyromancy, Hidden Weapons, Aerial Arts, Nature", "note": "ANM: This enemy may use the Area Attack Ohgi. The skill check uses Hidden Weapons. All characters may treat this Ohgi as being known. ", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u72e9\u4eba", "english": "Hunter", "type": "Personnel", "lp": "4", "ninpo": ["(A) Close Combat / Blades", " (A) Mob Combat / Guerrilla", " (A) Carpet Bomb / Ballistics", " (E) Hunter's Movements (see Other)"], "skills": "Martial Arts / Ballistics, Blades, Invisibility, Guerrilla", "note": "Hunter's Movements: This character may only use a Plot score of 1.", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u5fcd\u72ac", "english": "Ninja Dog", "type": "Ninja Beast", "lp": "3", "ninpo": ["(A) Close Combat / Speed", " (S) Continuous Attack", " (S) Take the Hit"], "skills": "Martial Arts / Speed, Analysis", "note": "-", "tools": ["0", "0", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "1", "jp": "\u5fcd\u87f2", "english": "Ninja Swarm", "type": "Ninja Beast", "lp": "2", "ninpo": ["(A) Close Combat / Medicine", " (A) Domineer / Creature Mastery"], "skills": "Tactics / Medicine, Creature Mastery", "note": "-", "tools": ["0", "0", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "1", "jp": "\u5fcd\u9d09", "english": "Ninja Raven", "type": "Ninja Beast", "lp": "2", "ninpo": ["(A) Close Combat / Sleight-of-hand", " (A) Ranged Combat / Aerial Arts", " (S) Arrow Catching / Sleight-of-hand"], "skills": "Martial Arts / Sleight-of-hand, Aerial Arts, Signals", "note": "-", "tools": ["0", "0", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "4", "jp": "\u5927\u86c7", "english": "King Snake", "type": "Ninja Beast", "lp": "8", "ninpo": ["(A) Close Combat / Footwork", " (A) Cross Cut / Blades", " (S) Crushing Blow / Pyromancy", " (S) Assassin / Footwork", " (A) Ashura / Poisons", " (E) Poison Fangs (see Other)"], "skills": "Sorcery / Pyromancy, Footwork, Blades, Poisons, Transformation", "note": "Poison Fangs: Characters that take damage from this enemy's ninpo must make a successful Poisons check or take the Heavy Wound ailment.", "tools": ["0", "0", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "4", "jp": "\u5927\u8766\u87c7", "english": "Monster Toad", "type": "Ninja Beast", "lp": "8", "ninpo": ["(A) Close Combat / Invisibility", " (A) Blast / Pyromancy", " (S) Counter / Guerilla", " (S) Plot Restriction / Binding", " (A) Keleidoscope / Infiltration", " (E) Toad Oil (see Other)"], "skills": "Stealth / Pyromancy, Infiltration, Invisibility, Guerilla, Binding", "note": "Toad Oil: Characters that attack this enemy must make a Survival check. On a failure, they take the Paralyze ailment.", "tools": ["0", "0", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "3", "jp": "\u5fcd\u9bab", "english": "Ninja Shark", "type": "Ninja Beast", "lp": "6", "ninpo": ["(A) Close Combat / Unholy Strength", " (S) Jaws / Unholy Strength [Cost: 2. You may use this before using Close Combat Attack when in the Underwater battlefield. You are the target of this ninpo. On a successful Attack check the Close Combat Damage you deal is increased by 2. This effect does not stack.]", " (E) Underwater Response [You may ignore the effects of the Underwater battlefield.]"], "skills": "Martial Arts / Unholy Strength, Survival, Guerilla", "note": "-", "tools": ["0", "0", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "1", "jp": "\u5fcd\u732b", "english": "Ninja Cat", "type": "Ninja Beast", "lp": "1", "ninpo": ["(A) Close Combat / Investigation", " (S) Guidance / Speed", " (S) Way of the Cat / Investigation [Cost: 2. May be used in a drama scene in which you do not appear. On a successful Investigation check you may perform an additional Information Check. This second check takes a -2 modifier.]"], "skills": "Stealth / Footwork, Investigation", "note": "-", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "1", "jp": "\u5fcd\u733f", "english": "Ninja Monkey", "type": "Ninja Beast", "lp": "3", "ninpo": ["(A) Close Combat / Sleight of hand", " (A) Bird of Prey / Climbing", " (A) Monkey Jump / Sleight of hand [Range: 0. Cost 1. Close Combat. On a successful attack you may steal one ninja tool from the target (the target gets to decide). If this ninpo is used by a character's familiar then the item is automatically sent to their master instead.]"], "skills": "Martial Arts / Climbing, Sleight of Hand", "note": "-", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "1", "jp": "\u5fcd\u72d0", "english": "Ninja Fox", "type": "Ninja Beast", "lp": "2", "ninpo": ["(A) Close Combat / Speed", " (A) Whirlwind Slash / Ropework", " (S) Fox's Clothing [May be used when you appear in a scene. For the rest of the scene you may treat your data as the Genin enemy Kunoichi.]"], "skills": "Technology / Ropework, Speed", "note": "-", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "3", "jp": "\u9020\u5316", "english": "Creature", "type": "Ninja Beast", "lp": "6", "ninpo": ["(A) Close Combat / Unholy Strength", " (A) Longicorn / Unholy Strength", " (A) Scent of Spring / Olfaction", " (S) Take the hit", " (E) Painless [May be used when all LP is lost. You may recover 1D6-3 LP (a minimum of 0).]"], "skills": "Martial Arts / Unholy Strength, Olfaction, Sealing", "note": "-", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "3", "jp": "\u5927\u8759\u8760", "english": "Monster Bat", "type": "Ninja Beast", "lp": "8", "ninpo": ["(A) Close Combat / Arial Arts", " (A) Meteor Shower / Summoning", " (S) Wild Song / Kotodama", " (S) Dark Space / Illusion", " (S) Arrow Catching / Disguise", " (A) Sonic Destruction / Kotodama [Range: 3. Cost: 2. Ranged Combat. On a successful attack you may deal 1 Ranged Damage to the target. The target must make a successful Demolitions check or take the Breakdown status ailment.]"], "skills": "Martial Arts / Aerial Arts, Nature, Summoning, Kotodama, Illusion", "note": "-", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "4", "jp": "\u5927\u7d61\u7e70", "english": "Warmachine", "type": "Ninja Beast", "lp": "10", "ninpo": ["(A) Close Combat / Engineering", " (A) Blast / Pyromancy", " (A) Drizzle / Ballistics", " (S) Kongou* / Survival", " (E) Hadesology", " (E) Auto-Counter [Characters that target you with attacks must succeed at an Engineering check or take 1 Ranged Damage.]"], "skills": "Technology / Engineering, Pyromancy, Ballistics, Survival", "note": "-", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "1", "jp": "\u8349", "english": "Grass (Kusa)", "type": "Genin", "lp": "1", "ninpo": ["(A) Close Combat / Infiltration", " (S) Wandering / Infiltration"], "skills": "Stealth / Infiltration, Analysis", "note": "-", "tools": ["0", "0", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "1", "jp": "\u6226\u95d8\u54e1", "english": "Combatant (Soldier)", "type": "Genin", "lp": "2", "ninpo": ["(A) Close Combat / Blades", " (A) Ranged Combat / Shurikens", " (S) Heat Haze / Blades"], "skills": "Martial Arts / Shurikens, Blades, Invisibility", "note": "-", "tools": ["0", "0", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "1", "jp": "\u5de5\u4f5c\u54e1", "english": "Agent", "type": "Genin", "lp": "2", "ninpo": ["(A) Close Combat / Pyromancy", " (A) Blast / Pyromancy", " (S) Social Warfare / Rumor-monger"], "skills": "Technology / Pyromancy, Concealment, Rumor-monger", "note": "-", "tools": ["0", "0", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "1", "jp": "\u30af\u30ce\u30a4\u30c1", "english": "Kunoichi", "type": "Genin", "lp": "2", "ninpo": ["(A) Close Combat / Poisons", " (S) Marionette / Manipulation", " (S) Fascination / Seduction"], "skills": "Scheming / Apparel, Poisons, Seduction", "note": "-", "tools": ["0", "0", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "2", "jp": "\u4e0b\u5fcd\u982d", "english": "Genin Leader", "type": "Genin", "lp": "3", "ninpo": ["(A) Close Combat / Guerilla", " (A) Mob Combat / Mercenary", " (S) Crushing Blow / Hidden Weapons", " (S) Strategic Command / Mercenary"], "skills": "Tactics / Hidden Weapons, Guerilla, Mercenary, Encryption", "note": "-", "tools": ["0", "0", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "2", "jp": "\u5c4d\u5fcd", "english": "Zombie Ninja", "type": "Genin", "lp": "4", "ninpo": ["(A) Close Combat / Controtionism", " (S) Continuous Attack", " (S) Take the Hit", " (S) Crushing Blow / Hidden Weapons"], "skills": "Stealth / Contortionism, Invisibility", "note": "-", "tools": ["0", "0", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "2", "jp": "\u8adc\u5831\u54e1", "english": "Spy", "type": "Genin", "lp": "3", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u86f9", "english": "Chrysalis", "type": "Genin", "lp": "3", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "3", "jp": "\u72c2\u7684\u79d1\u5b66\u8005", "english": "Mad Scientist", "type": "Chunin", "lp": "6", "ninpo": ["(A) Close Combat / Economics", " (A) Ranged Combat / Mercenary", " (A) Blast / Pyromancy", " (S) Crushing Blow / Torture", " (E) Hadesology"], "skills": "Technology / Pyromancy, Apparel, Torture, Economics, Mercenary", "note": "Knows 1 Ohgi. Recommended: Dark Interference", "tools": ["0", "0", "1"], "tags": ["Revised", "Eng"]},
+{"rank": "3", "jp": "\u5263\u58eb", "english": "Swordsman", "type": "Chunin", "lp": "6", "ninpo": ["(A) Close Combat / Riding", " (A) Ranged Combat / Blades", " (S) Crushing Blow / Demolitions", " (S) Heat Haze / Blades", " (E) Beginning of the End"], "skills": "Martial Arts / Demolitions, Riding, Speed, Blades, Analysis", "note": "Knows 1 Ohgi. Recommended: Critical Hit", "tools": ["1", "0", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "3", "jp": "\u629c\u3051\u5fcd", "english": "Ex. Ninja (Runaway Ninja)", "type": "Chunin", "lp": "8", "ninpo": ["(A) Close Combat / Escape", " (S) Shadow Clone / Multiplicity", " (A) Blast / Pyromancy", " (E) Tough", " (S) Continuous Attack"], "skills": "Stealth / Pyromancy, Escape, Invisibility, Multiplicity, Analysis", "note": "Knows 1 Ohgi. Recommended: Area Attack", "tools": ["0", "1", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "3", "jp": "\u5deb\u5973", "english": "Miko (Shaman)", "type": "Chunin", "lp": "6", "ninpo": ["(A) Close Combat / Kotodama", " (A) Ranged Combat / Shurikens", " (S) Resupply / Economics", " (S) Emotion Manipulation / Seduction", " (S) Marionette / Manipulation"], "skills": "Scheming / Shurikens, Traps, Seduction, Economics, Kotodama", "note": "Knows 1 Ohgi. Recommended: Perfect Success.", "tools": ["0", "1", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "3", "jp": "\u5b66\u5fcd", "english": "School Ninja", "type": "Chunin", "lp": "6", "ninpo": ["(A) Close Combat / Nature", " (S) Continuous Attack", " (S) Guidance / Speed", " (E) Heart of the Battlefield", " (S) Blitzkrieg / Signals"], "skills": "Tactics / Speed, Interception, Nature, Mercenary, Signals", "note": "Knows 1 Ohgi. Recommended: Complete Success.", "tools": ["1", "0", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "3", "jp": "\u5996\u8853\u5e2b", "english": "Sorcerer", "type": "Chunin", "lp": "8", "ninpo": ["(A) Close Combat / Binding", " (A) Meteor Shower / Summoning", " (S) Crushing Blow / Climbing", " (E) Tough", " (S) Counter / Traps"], "skills": "Sorcery / Climbing, Traps, Summoning, Binding, Domination", "note": "Knows 1 Ohgi. Recommended: Absolute Defense", "tools": ["0", "1", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "3", "jp": "\u77b3\u8853\u4f7f\u3044", "english": "Evil Eye", "type": "Chunin", "lp": "6", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "1"], "tags": ["", "Revised"]},
+{"rank": "3", "jp": "\u5b6b\u884c\u8005", "english": "Monkey Magic", "type": "Chunin", "lp": "6", "ninpo": [""], "skills": "", "note": "", "tools": ["1", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "4", "jp": "\u6a5f\u795e", "english": "Metal Monger (Metal God)", "type": "Jonin", "lp": "8", "ninpo": ["(A) Close Combat / Torture", " (A) Kaleidoscope / Torture", " (S) Scorch", " (S) Great Firewheel / Pyromancy", " (E) Ninpo Circuit", " (E) Hadesology"], "skills": "Technology / Pyromancy, Torture, Interception, Manipulation, Beast Mastery", "note": "Knows 2 Ohgi. Recommended: Area Attack, Immortal Body", "tools": ["1", "1", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "4", "jp": "\u5263\u4ed9", "english": "Blade Master", "type": "Jonin", "lp": "8", "ninpo": ["(A) Close Combat / Clairvoyance", " (A) Hundred Nights / Shurikens", " (S) Assassin / Blades", " (E) Acala the Immovable", " (E) Nirvana", " (E) Gale"], "skills": "Martial Arts / Apparel, Shurikens, Blades, Nature, Clairvoyance", "note": "Knows 2 Ohgi. Recommended: Critical Hit, Absolute Defense", "tools": ["1", "1", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "4", "jp": "\u5fcd\u4fa0", "english": "Ninja Yakuza", "type": "Jonin", "lp": "7", "ninpo": ["(A) Close Combat / Blades", " (S) Shadow Clone / Multiplicity", " (A) Punishment / Sleight of hand", " (A) Nagisa* / Survival", " (E) Acala the Immovable", " (E) True Effort"], "skills": "Stealth / Hand to hand, Blades, Survival, Multiplicity, Domination", "note": "Knows 2 Ohgi. Recommended: Area Attack, Dark Interference", "tools": ["2", "0", "0"], "tags": ["Revised", "NeedsTL", "Eng"]},
+{"rank": "4", "jp": "\u9ed2\u5e55", "english": "Master Mind (Mastermind)", "type": "Jonin", "lp": "8", "ninpo": ["(A) Close Combat / Hand to hand", " (S) Social Warfare / Rumor-monger", " (S) Reticence / Investigation", " (S) Emotion Manipulation / Rumor Monger", " (S) Plot Restriction / Illusion", " (A) Kaleidoscope / Illusion"], "skills": "Scheming / Sleight of hand, Investigation, Rumor-monger, Economics, Illusion", "note": "Knows 2 Ohgi. Recommended: Immortal Body, Dark Influence", "tools": ["1", "0", "1"], "tags": ["Revised", "Eng"]},
+{"rank": "4", "jp": "\u795e\u7ae5", "english": "Prodigy", "type": "Jonin", "lp": "8", "ninpo": ["(A) Close Combat / Pyromancy", " (A) Buddha's Clasp Formation / Mercenary", " (A) Specks of Darkness / Mercenary", " (A) Battlecry / Nature", " (S) Strategic Command / Beastmaster", " (S) Shiome* / Guerilla"], "skills": "Strategy / Pyromancy, Beastmastery, Nature, Mercenary, Illusion", "note": "Knows 2 Ohgi. Recommended: Absolute Success, Absolute Success", "tools": ["0", "1", "1"], "tags": ["Revised", "Eng"]},
+{"rank": "4", "jp": "\u8831\u65cf", "english": "Magical Bleed (Magic-Blooded)", "type": "Jonin", "lp": "8", "ninpo": ["(A) Close Combat / Kotodama", " (A) Ashura / Domination", " (S) Crushing Blow / Hydrology", " (S) Continuous Attack", " (S) Dark Appetite / Cooking", " (S) Beast Form / Transformation"], "skills": "Sorcery / Hydrology, Invisibility, Cooking, Trasnformation, Kotodama, Domination", "note": "Knows 2 Ohgi. Recommended: Critical Hit, Immortal Body", "tools": ["2", "0", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "4", "jp": "\u9b54\u7fc1", "english": "Wrinklie", "type": "Jonin", "lp": "8", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "1", "1"], "tags": ["", "Revised"]},
+{"rank": "6", "jp": "\u5fcd\u795e", "english": "SHINOBIGAMI", "type": "Jonin", "lp": "20", "ninpo": [""], "skills": "", "note": "", "tools": ["2", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u938c\u820c", "english": "Parasite", "type": "Low-rank Youma", "lp": "3", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u98db\u8151", "english": "Disemboweled", "type": "Low-rank Youma", "lp": "3", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u52d5\u6b7b\u4f53", "english": "Zombie", "type": "Low-rank Youma", "lp": "2", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u706b\u8725\u8734", "english": "Salamander", "type": "Low-rank Youma", "lp": "3", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u5b64\u3063\u304f\u7406", "english": "Planchette 3", "type": "Low-rank Youma", "lp": "3", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u610f\u87f2", "english": "Worm", "type": "Low-rank Youma", "lp": "3", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u9ed2\u7fbd", "english": "Darkfly", "type": "Low-rank Youma", "lp": "3", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u9b3c\u7ae5", "english": "Imp", "type": "Low-rank Youma", "lp": "2", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u5e7d\u970a", "english": "Ghost", "type": "Low-rank Youma", "lp": "2", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u8840\u5f93", "english": "Stoker", "type": "Low-rank Youma", "lp": "3", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "1", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u6c34\u602a", "english": "Hydro", "type": "Low-rank Youma", "lp": "3", "ninpo": [""], "skills": "", "note": "", "tools": ["1", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u9b54\u50cf", "english": "Gargoyle", "type": "Low-rank Youma", "lp": "4", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u98df\u4eba\u82b1", "english": "Seed", "type": "Low-rank Youma", "lp": "3", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u90aa\u5263", "english": "Demonic Steel", "type": "Low-rank Youma", "lp": "2", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u5e7d\u3005", "english": "Malice", "type": "Low-rank Youma", "lp": "3", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "2", "jp": "\u7fbd\u79bf", "english": "Temptress", "type": "Low-rank Youma", "lp": "3", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "5", "jp": "\u304d\u304b\u3044", "english": "Fantasmo", "type": "Mid-rank Youma", "lp": "10", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "1", "0"], "tags": ["", "Revised"]},
+{"rank": "5", "jp": "\u5984\u7363", "english": "Larvae", "type": "Mid-rank Youma", "lp": "10", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "1"], "tags": ["", "Revised"]},
+{"rank": "5", "jp": "\u60aa\u9727", "english": "Mist", "type": "Mid-rank Youma", "lp": "10", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "1"], "tags": ["", "Revised"]},
+{"rank": "5", "jp": "\u8831\u6728", "english": "Dryad", "type": "Mid-rank Youma", "lp": "10", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "1", "0"], "tags": ["", "Revised"]},
+{"rank": "5", "jp": "\u5c4d\u7fa4", "english": "Legion", "type": "Mid-rank Youma", "lp": "10", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "1"], "tags": ["", "Revised"]},
+{"rank": "5", "jp": "\u5208\u624b", "english": "Reaper", "type": "Mid-rank Youma", "lp": "10", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "1", "0"], "tags": ["", "Revised"]},
+{"rank": "5", "jp": "\u53e4\u738b", "english": "Incredible", "type": "Mid-rank Youma", "lp": "10", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "1", "0"], "tags": ["", "Revised"]},
+{"rank": "5", "jp": "\u5438\u8840\u9b3c", "english": "Vampire", "type": "Mid-rank Youma", "lp": "10", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "1", "0"], "tags": ["", "Revised"]},
+{"rank": "5", "jp": "\u9577\u866b", "english": "Wyrm", "type": "Mid-rank Youma", "lp": "10", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "1"], "tags": ["", "Revised"]},
+{"rank": "5", "jp": "\u5927\u9854", "english": "Magniskull", "type": "Mid-rank Youma", "lp": "12", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "1", "0"], "tags": ["", "Revised"]},
+{"rank": "5", "jp": "\u88d4\u96c6", "english": "Snatcher", "type": "Mid-rank Youma", "lp": "10", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "1"], "tags": ["", "Revised"]},
+{"rank": "5", "jp": "\u9b3c\u75c5", "english": "Murder Maker", "type": "Mid-rank Youma", "lp": "10", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "1", "0"], "tags": ["", "Revised"]},
+{"rank": "4", "jp": "\u5c4d\u5b66\u8005", "english": "Deathnologist (Necrologist)", "type": "Mid-rank Youma", "lp": "10", "ninpo": ["(A) Close Combat / Torture", " (A) Buddha's Clasp Formation / Necromancy", " (S) Counter / Contortionism", " (S) Vampirism / Necromancy", " (S) Hairpull / Contortionism", " (E) Dead Man's Crow"], "skills": "Sorcery / Acupuncture, Torture, Contortionism, Medicine, Necromancy", "note": "Knows 2 Ohgi. Recommended: Critical Hit, Immortal Body", "tools": ["0", "1", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "4", "jp": "\u89e3\u4f53\u5c4b", "english": "Dissolutioner (Dismantler)", "type": "Mid-rank Youma", "lp": "10", "ninpo": ["(A) Close Combat / Interception", " (S) Sunder / Demolitions", " (S) Destruction:Technology / Demolitions", " (S) Emotion Manipulation", " (S) Surprise Attack / Hidden Weapons", " (S) Flesh Face / Posession"], "skills": "Technology / Hidden Weapons, Demolitions, Interception, Bluff, Posession", "note": "Knows 2 Ohgi. Recommended: Critical Hit, Area Attack", "tools": ["0", "1", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "4", "jp": "\u8a69\u795e", "english": "Muse", "type": "Mid-rank Youma", "lp": "10", "ninpo": ["(A) Close Combat / Apparel", " (A) Scent of Spring / Olfaction", " (S) Emotion Manipulation / Rumor-monger", " (S) Fetters / Seduction", " (S) Fascination / Seduction", " (S) Demonic Rebirth / Posession"], "skills": "Scheming / Apparel, Olfaction, Seduction, Rumor-monger, Posession", "note": "Knows 2 Ohgi. Recommended: Absolute Success, Dark Interference.", "tools": ["0", "0", "1"], "tags": ["Revised", "Eng"]},
+{"rank": "4", "jp": "\u5263\u5320", "english": "Swordsmith", "type": "Mid-rank Youma", "lp": "13", "ninpo": ["(A) Close Combat / Binding", " (A) Vortex of Blood / Transformation", " (S) Heat Haze / Blades", " (S) Continuous Attack", " (E) Beginning of the End", " (E) Murakumo*"], "skills": "Martial Arts / Ballistics, Blades, Inception, Transformation, Binding", "note": "Knows 2 Ohgi. Recommended: Critical Hit, Aboslute Defense", "tools": ["0", "1", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "4", "jp": "\u30cf\u30a4\u30ed\u30fc\u30e9\u30fc", "english": "High Roller", "type": "Mid-rank Youma", "lp": "10", "ninpo": ["(A) Close Combat / Ventriloquism", " (A) Ashura / Sleight of hand", " (S) Training / Memory", " (S) Cicada Switch / Ventriloquism", " (S) Flying Parasol / Climbing", " (E) Crevasse Fang"], "skills": "Tactics / Climbing, Sleight of hand, Ventriloquism, Willpower, Memory", "note": "Knows 2 Ohgi. Recommended: Absolute Success, Dark Interference", "tools": ["0", "1", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "4", "jp": "\u6a5f\u95a2\u5e2b", "english": "Organiser (Mechanist)", "type": "Mid-rank Youma", "lp": "10", "ninpo": ["(A) Close Combat / Burrow", " (A) Kaleidoscope / Engineering", " (A) Oonoko* / Demolitions", " (S) Continuous Attack", " (S) Flying Parasol / Climbing", " (E) Hadesology"], "skills": "Technology / Engineering, Climbing, Burrowing, Traps, Encryption", "note": "Knows 2 Ohgi. Recommended: Area Attack, Perfect Success", "tools": ["0", "1", "0"], "tags": ["Revised", "Eng"]},
+{"rank": "4", "jp": "\u5323\u7537", "english": "Boxmen", "type": "Mid-rank Youma", "lp": "6", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "1"], "tags": ["", "Revised"]},
+{"rank": "5", "jp": "\u5947\u6ce1", "english": "Boogie Pop", "type": "Mid-rank Youma", "lp": "12", "ninpo": [""], "skills": "", "note": "", "tools": ["1", "0", "0"], "tags": ["", "Revised"]},
+{"rank": "6", "jp": "\u718a\u8972", "english": "Wild", "type": "High-rank Youma", "lp": "20", "ninpo": [""], "skills": "", "note": "", "tools": ["1", "0", "1"], "tags": ["", "Revised"]},
+{"rank": "6", "jp": "\u53e4\u9f8d", "english": "Dragon", "type": "High-rank Youma", "lp": "20", "ninpo": [""], "skills": "", "note": "", "tools": ["1", "1", "0"], "tags": ["", "Revised"]},
+{"rank": "6", "jp": "\u9577\u751f\u8005", "english": "Elder", "type": "High-rank Youma", "lp": "18", "ninpo": [""], "skills": "", "note": "", "tools": ["1", "1", "0"], "tags": ["", "Revised"]},
+{"rank": "6", "jp": "\u60aa\u9b54", "english": "Demon", "type": "High-rank Youma", "lp": "20", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "1", "1"], "tags": ["", "Revised"]},
+{"rank": "6", "jp": "\u507d\u795e", "english": "Pseudodivinity", "type": "High-rank Youma", "lp": "18", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "2"], "tags": ["", "Revised"]},
+{"rank": "6", "jp": "\u8679\u59eb", "english": "Rainbow Queen", "type": "High-rank Youma", "lp": "20", "ninpo": [""], "skills": "", "note": "", "tools": ["1", "1", "0"], "tags": ["", "Revised"]},
+{"rank": "6", "jp": "\u5de8\u795e", "english": "Giant", "type": "High-rank Youma", "lp": "20", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "2", "0"], "tags": ["", "Revised"]},
+{"rank": "6", "jp": "\u5927\u9b54\u9332", "english": "Onryo Emperor", "type": "High-rank Youma", "lp": "20", "ninpo": [""], "skills": "", "note": "", "tools": ["0", "0", "2"], "tags": ["", "Revised"]}
+	]
+}
+
+    window.mobileCheck = function() {
+        let check = false;
+        if (navigator.userAgent.indexOf("Mobile") != -1) { 
+            check = true;
+        }
+        return check;
+    };
+
+
+    class EnemyBox { 
+        //  element.rank, 
+        //        element.jp, element.english,
+        //        element.type, element.lp, 
+        //        element.ninpo, element.skills, element.note, 
+        //        element.tools, element.tags
+        constructor(rank, jp, english, type, lp, ninpo, skills, note, tools, tags) {
+            this.jp = jp;
+            this.name = english; 
+            this.rank = rank;
+            this.type = type;
+            this.lp = lp;
+            this.ninpo = ninpo;
+            this.skills = skills;
+            this.note = note;
+            this.tools = tools;
+            this.tags = tags;
+
+            const newDiv = document.createElement('div');
+            newDiv.classList.add("ninpou-box");
+
+            const name_div = document.createElement('div');
+            name_div.classList.add("ninpou-name");
+            name_div.innerText = this.name; // from dat
+            
+            name_div.addEventListener("mouseover", function(){
+                name_div.style.color = "#ff2";
+                name_div.innerText = jp;
+                
+            });
+            name_div.addEventListener("mouseleave", function() { 
+                name_div.style.color = "#fff";
+                name_div.innerText = english;
+                tags.forEach(t => {
+                    if(t == "Eng"){
+                        name_div.style.color = "#aaf"
+                    }
+                });
+            });
+            this.tags.forEach(t => {
+                if(t == "Eng"){
+                    name_div.classList.remove("ninpou-name");
+                    name_div.classList.add("ninpou-name-eng");
+                }
+            });
+            newDiv.appendChild(name_div);
+
+            const sh_type = document.createElement('div');
+            sh_type.classList.add("subheading");
+            sh_type.innerText = "Rank";
+            newDiv.appendChild(sh_type);
+            const type_div = document.createElement('div');
+            type_div.classList.add("ninpou-type")
+            type_div.innerText = " " + this.rank; // from dat 
+            newDiv.appendChild(type_div);
+
+            const sh_type2 = document.createElement('div');
+            sh_type2.classList.add("subheading");
+            sh_type2.innerText = "Type";
+            newDiv.appendChild(sh_type2);
+            const type_div2 = document.createElement('div');
+            type_div2.classList.add("ninpou-type")
+            type_div2.innerText = " " + this.type; // from dat 
+            newDiv.appendChild(type_div2);
+
+            const sh_type3 = document.createElement('div');
+            sh_type3.classList.add("subheading");
+            sh_type3.innerText = "Life Points";
+            newDiv.appendChild(sh_type3);
+            const type_div3 = document.createElement('div');
+            type_div3.classList.add("ninpou-type")
+            type_div3.innerText = " " + this.lp; // from dat 
+            newDiv.appendChild(type_div3);
+
+            const _br = document.createElement('br')
+            newDiv.appendChild(_br);
+
+            const desc = document.createElement('div');
+            const dd2 = document.createElement("div");
+            dd2.classList.add("subheading");
+            dd2.innerHTML += "Ninpo List";
+            desc.classList.add("ninpou-desc");
+            desc.appendChild(dd2);
+            desc.innerHTML += "<br/>";
+            this.ninpo.forEach(n => {
+                if ((n.indexOf("[")==-1)&&(n.indexOf("Other")==-1)){
+                    let sn ="";
+                    if(n.indexOf("/")!=-1){
+                        sn = n.split("/")[0]
+                    }
+                    else sn = n ;
+                    if(sn.indexOf(") ")!=-1) sn = sn.split(") ")[1];
+                    if(sn.indexOf(" ")!=-1) sn = sn.replaceAll(" ", "%20");
+                    if(sn.indexOf("*")!=-1) sn = sn.replaceAll("*", "");
+                    desc.innerHTML += "<a target='_self' href=\"ninpo.html?s=" + sn + "\">" + n + "</a>";
+                }
+                else { 
+                    desc.innerHTML += n;
+                }
+                desc.innerHTML += "<br/>";
+            });
+            newDiv.appendChild(desc);
+
+            const skls = document.createElement('div');
+            skls.classList.add("skills-desc");
+            const ssh = document.createElement('div');
+            ssh.classList.add("subheading");
+            ssh.innerText = "Skills";
+            skls.appendChild(ssh);
+            skls.innerHTML += " " + this.skills;
+            newDiv.appendChild(skls);
+
+            const nd = document.createElement("div");
+            nd.classList.add("note-desc");
+            const ssh2 = document.createElement("div");
+            ssh2.classList.add("subheading");
+            ssh2.innerText = "Note";
+            nd.appendChild(ssh2);
+            nd.innerHTML += " " + this.note;
+            newDiv.appendChild(nd);
+
+            const nd2 = document.createElement("div");
+            nd2.classList.add("subheading");
+            nd2.innerText = "Tools";
+            newDiv.appendChild(nd2);
+            const nnf = document.createElement("div");
+            nnf.innerHTML = "<font size=2>&nbsp;Beads of Life: " + this.tools[0] + "</font><br/>";
+            nnf.innerHTML += "<font size=2>&nbsp;Soma Pills: " + this.tools[1] + "</font><br/>";
+            nnf.innerHTML += "<font size=2>&nbsp;Prayer Seals: " + this.tools[2] + "</font>";
+            newDiv.appendChild(nnf);
+
+            this.div = newDiv;
+        }
+    }
+
+    const engOnlyChk = document.getElementById("chkEnglishOnly");
+    engOnlyChk.addEventListener("change", () => { 
+        RefreshDisplay();
+    })
+    engOnlyChk.checked = true;
+    const cbeast = document.getElementById("chkBeast");
+    cbeast.addEventListener("change", () => { 
+        RefreshDisplay();
+    })
+    cbeast.checked = true;
+    const cperson = document.getElementById("chkPersonnel");
+    cperson.addEventListener("change", () => { 
+        RefreshDisplay();
+    })
+    cperson.checked = true;
+    const cgenin = document.getElementById("chkGenin");
+    cgenin.addEventListener("change", () => { 
+        RefreshDisplay();
+    })
+    cgenin.checked = true;
+    const cchunin = document.getElementById("chkChunin");
+    cchunin.addEventListener("change", () => { 
+        RefreshDisplay();
+    })
+    cchunin.checked = true;
+    const cjonin = document.getElementById("chkJonin");
+    cjonin.addEventListener("change", () => { 
+        RefreshDisplay();
+    })
+    cjonin.checked = true;
+    const clow = document.getElementById("chkLowYouma");
+    clow.addEventListener("change", () => { 
+        RefreshDisplay();
+    })
+    clow.checked = true;
+    const cmid = document.getElementById("chkMidYouma");
+    cmid.addEventListener("change", () => { 
+        RefreshDisplay();
+    })
+    cmid.checked = true;
+    const chigh = document.getElementById("chkHighYouma");
+    chigh.addEventListener("change", () => { 
+        RefreshDisplay();
+    })
+    chigh.checked = true;
+
+    function RefreshDisplay() { 
+        let total_count = EnemyJiten.jiten.length;
+        let visible_count = 0;
+
+        document.getElementById("ninpo_display").innerHTML = "";
+
+        let eng = false;
+        if (document.querySelector("#chkEnglishOnly").checked){
+            eng = true;
+        }
+        
+        EnemyJiten.jiten.forEach(element => {
+            const testbox = new EnemyBox(element.rank, 
+                element.jp, element.english,
+                element.type, element.lp, 
+                element.ninpo, element.skills, element.note, 
+                element.tools, element.tags
+            );
+            const spc = document.querySelector("#ninpo_display");
+            let safe = false;
+            let is_eng = false;
+            if(cbeast.checked)if(testbox.type.toLowerCase().indexOf("beast")!=-1) safe = true;
+            if(cperson.checked) if(testbox.type.toLowerCase().indexOf("person")!=-1)safe=true;
+            if(cgenin.checked) if(testbox.type.toLowerCase().indexOf("genin")!=-1)safe=true;
+            if(cchunin.checked) if(testbox.type.toLowerCase().indexOf("chunin")!=-1)safe=true;
+            if(cjonin.checked) if(testbox.type.toLowerCase().indexOf("jonin")!=-1)safe=true;
+            if(clow.checked) if(testbox.type.toLowerCase().indexOf("low-rank")!=-1)safe=true;
+            if(cmid.checked) if(testbox.type.toLowerCase().indexOf("mid-rank")!=-1)safe=true;
+            if(chigh.checked) if(testbox.type.toLowerCase().indexOf("high-rank")!=-1)safe=true;
+            if(safe){
+                for(let i = 0; i < testbox.tags.length; i++){
+                    let t = testbox.tags[i];
+                    if(t == "Eng"){
+                        is_eng = true;
+                        if(eng){
+                            safe = true;
+                        } 
+                    }
+                }
+                //if(!eng) safe = true;
+                if(!is_eng && eng) safe = false;
+            }
+            if(safe){
+                visible_count++;
+                spc.appendChild(testbox.div);
+            }
+
+        });
+        document.getElementById("item_count").innerText = "Total Enemies: " + visible_count + " (of " + total_count + ")";
+    }
+    function changeStylesheetRule(stylesheet, selector, property, value) {
+        selector = selector.toLowerCase();
+        property = property.toLowerCase();
+        value = value.toLowerCase();
+        for(var i = 0; i < stylesheet.cssRules.length; i++) {
+            var rule = stylesheet.cssRules[i];
+            if(rule.selectorText === selector) {
+                rule.style[property] = value;
+                return;
+            }
+        }
+        stylesheet.insertRule(selector + " { " + property + ": " + value + "; }", 0);
+    }
+
+    
+    RefreshDisplay();
+
+    if(window.mobileCheck()){
+        console.log("mobile detected");
+        document.body.style.transform = "scale(3)";
+        document.body.style.transformOrigin = "0 0";
+        document.body.style.maxWidth = window.innerWidth / 3;
+    } else { 
+        changeStylesheetRule(document.styleSheets[0], ".ninpou-box", "float", "left");
+        document.body.style.float = "left";
+    }
+    
+</script>

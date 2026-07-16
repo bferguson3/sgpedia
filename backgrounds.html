@@ -1,0 +1,385 @@
+<html>
+
+<style>
+    body { 
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .ninpou-box { 
+        border: 4px;
+        border-style:double;
+        margin: 5px;
+        padding: 5px;
+        
+        width: 300px;
+        height: 325px;
+    }
+    .ninpou-name { 
+        border: 4px;
+        border-style: solid;
+        padding: 5px;
+        border-color: black;
+        background-color: rgb(67, 66, 66);
+        color: white;
+        font-size: larger;
+    }
+    .ninpou-name-eng { 
+        border: 4px;
+        border-style: solid;
+        padding: 5px;
+        border-color: black;
+        background-color: rgb(67, 66, 66);
+        color: rgb(183, 183, 255);
+        font-size: larger;
+    }
+    .ninpou-desc { 
+        border: 2px;
+        border-style: double;
+        padding: 5px;
+        border-color: black;
+        background-color: white;
+        color: black;
+        height: 200px;
+        font-size: 11pt;
+    }
+    .ninpou-type { 
+        display: inline;
+        padding-right: 10px;
+    }
+    .subheading { 
+        padding: 3px;
+        line-height: 175%;
+        border-style:solid;
+        display: inline;
+        background-color: rgb(67, 66, 66);
+        color:white;
+    }
+    .ninpou-range-amt { 
+        padding: 3px;
+        padding-right: 10px;
+        display: inline;
+    }
+    .ninpou-cost-amt { 
+        padding: 3px;
+        display: inline;
+    }
+    .nav-button { 
+		font-size: 150%;
+		font-family: 'Times New Roman', Times, serif;
+	}
+	.nav-button:hover { 
+		background-color: #f77;
+	}
+	.nav-button-selected { 
+		font-size: 150%;
+		font-family: 'Times New Roman', Times, serif;
+		background: #77f;
+		color: #fff;
+	}
+
+</style>
+<head>
+    <title>Shinobigami Backgrounds-Jiten</title>
+</head>
+<body>
+    <center>
+        <img src="sglogo.png"/><br>
+        <h1>SGPedia</h1>
+        <h2>Shinobigami Backgrounds Jiten</h2>
+        <font size="1"><a href="mailto:sgpedia@twinngames.com">Contact</a> || <a href="https://ko-fi.com/bent86">Ko-Fi</a> || <a href="https://docs.google.com/spreadsheets/d/1Cb3ZFyaZQjJ6TsLiVfCSf21jRXQ-ck9IymdoZ3k2jOM/edit?usp=sharing">Google Sheets Version</a><br>
+        Last updated: Sep 25 2025</font><br><br>
+    </center>
+    <div id="navigation">
+        <center>
+            <a href="ninpo.html"><button type="button" class="nav-button">All Ninpo</button></a>
+            <button type="button" class="nav-button-selected">Backgrounds</button>
+            <a href="enemies.html"><button type="button" class="nav-button">Enemies</button></a>
+            <a href="regulations.html"><button type="button" class="nav-button">Regulations</button></a>
+            <a href="subclans.html"><button type="button" class="nav-button">Sub-Clan Info</button></a>
+            <a href="scenarios.html"><button type="button" class="nav-button">Scenarios</button></a>
+            <br><br>
+        </center>
+    </div>
+    <div id="controls">
+        <input type="checkbox" id="chkEnglishOnly" />Show Backgrounds that appear in English rulebook only<br><br>
+        <input type="checkbox" id="chkStandardOnly" />Show General Backgrounds<br>
+        <input type="checkbox" id="chkHuntOnly" />Show Demon Hunt Backgrounds<br>
+        <input type="checkbox" id="chkSengokuOnly" />Show Sengoku Backgrounds<br>
+        <hr>
+    </div>
+    <div id="item_count">Total Backgrounds: </div>
+    <div id="ninpo_display"></div>
+</body>
+
+</html>
+
+<script>
+
+    const BgJiten = {
+	"jiten":[
+{"jp": "\u7363\u5fc3", "roma": "kemono-gokoro", "english": "", "type": "Merit", "cost": "1", "desc": "", "tags": ["General"]},
+{"jp": "\u96a0\u308c\u5bb6", "roma": "kakurega", "english": "Safehouse", "type": "Merit", "cost": "1", "desc": "When you succeed at a Recovery Check, you either recover two LP, or remove two Status Ailments.", "tags": ["Eng", "General"]},
+{"jp": "\u793e\u4ea4\u6027", "roma": "shakousei", "english": "", "type": "Merit", "cost": "1", "desc": "", "tags": ["General"]},
+{"jp": "\u8eab\u5206", "roma": "mibun", "english": "", "type": "Merit", "cost": "2", "desc": "", "tags": ["General"]},
+{"jp": "\u60c5\u5831\u5c4b", "roma": "jouhouya", "english": "", "type": "Merit", "cost": "2", "desc": "", "tags": ["General"]},
+{"jp": "\u5f71\u97ff\u529b", "roma": "eikyouryoku", "english": "Clout", "type": "Merit", "cost": "2", "desc": "When purchasing additional Ninja Gear, the Merit cost for the gear is halved (round up for fractions).", "tags": ["Eng", "General"]},
+{"jp": "\u5185\u901a\u8005", "roma": "naitsuusha", "english": "Traitor", "type": "Merit", "cost": "2", "desc": "When you take this Virtue, choose one of the other ninja clans. You gain a +1 bonus to Information Checks made to learn the Secret or Location of a member of that clan.", "tags": ["Eng", "General"]},
+{"jp": "\u672b\u88d4", "roma": "matsuei", "english": "", "type": "Merit", "cost": "2", "desc": "", "tags": ["General"]},
+{"jp": "\u3057\u3082\u3079\u306e\u8a13\u7df4", "roma": "shimobe no kunren", "english": "", "type": "Merit", "cost": "3", "desc": "", "tags": ["General"]},
+{"jp": "\u7d46", "roma": "kizuna", "english": "Kizuna", "type": "Merit", "cost": "3", "desc": "When you take this Virtue, choose one of the other characters, and set your choice towards them. You may pick from the EmoBond list or define your own. Characters who have this Virtue can, in future sessions, set this same EmoBond towards that character before play begins.", "tags": ["Eng", "General"]},
+{"jp": "\u7570\u624d", "roma": "isai", "english": "Wunderkind", "type": "Merit", "cost": "3", "desc": "", "tags": ["General"]},
+{"jp": "\u514d\u75ab", "roma": "men'eki", "english": "Hardened", "type": "Merit", "cost": "3", "desc": "At the end of each Cycle, your Skill Check to recover from any Status Ailment receives a +2 bonus.", "tags": ["Eng", "General"]},
+{"jp": "\u5bbf\u661f", "roma": "shakusei", "english": "Star of Fate", "type": "Merit", "cost": "3", "desc": "Once per session, when you are acting strongly in accordance with your chosen Conviction, you may reroll the dice for a single failed roll of any kind. The final decision of whether the character is acting in accordance with their Conviction or not is up to the GM. If it is determined that you are not, you can attempt to use this Virtue again later in the session.", "tags": ["Eng", "General"]},
+{"jp": "\u96a0\u3079\u3044", "roma": "inbei", "english": "", "type": "Merit", "cost": "4", "desc": "", "tags": ["General"]},
+{"jp": "\u689f\u96c4", "roma": "kyouyuu", "english": "", "type": "Merit", "cost": "3", "desc": "", "tags": ["General"]},
+{"jp": "\u5bb6\u5b9d", "roma": "kahou", "english": "Family Jewels", "type": "Merit", "cost": "4", "desc": "", "tags": ["General"]},
+{"jp": "\u5f71\u5f25\u52d2\u306e\u6559\u3048", "roma": "kagemiroku no oshie", "english": "", "type": "Merit", "cost": "4", "desc": "", "tags": ["General"]},
+{"jp": "\u65e5\u3005\u306e\u935b\u932c", "roma": "hibi no tanren", "english": "Daily Exercise", "type": "Merit", "cost": "5", "desc": "", "tags": ["General"]},
+{"jp": "\u4e0a\u5fcd\u55b0\u3089\u3044", "roma": "jounin-gurai", "english": "Jonin-Eater", "type": "Merit", "cost": "5", "desc": "", "tags": ["General"]},
+{"jp": "\u4ed6\u6d41\u6d3e\u306e\u8840", "roma": "taryuuha no chi", "english": "Other Clan Blood", "type": "Merit", "cost": "6", "desc": "", "tags": ["General"]},
+{"jp": "\u6574\u5099\u73ed", "roma": "seibihan", "english": "", "type": "Merit", "cost": "6", "desc": "", "tags": ["General"]},
+{"jp": "\u7a3d\u53e4", "roma": "keiko", "english": "Training", "type": "Merit", "cost": "6", "desc": "", "tags": ["General"]},
+{"jp": "\u5207\u308a\u672d", "roma": "kirifuda", "english": "Trump Card", "type": "Merit", "cost": "6", "desc": "", "tags": ["General"]},
+{"jp": "\u5f8c\u63f4\u8005", "roma": "kouensha", "english": "", "type": "Merit", "cost": "6", "desc": "", "tags": ["General"]},
+{"jp": "\u9752\u6625", "roma": "seishun", "english": "Youth", "type": "Merit", "cost": "6", "desc": "", "tags": ["General"]},
+{"jp": "\u96a0\u3055\u308c\u3057\u7570\u5f62", "roma": "kakusareshi igyou", "english": "", "type": "Merit", "cost": "6", "desc": "", "tags": ["General"]},
+{"jp": "\u6642\u306e\u65c5\u4eba", "roma": "toki no tabibito", "english": "Traveler of Time", "type": "Merit", "cost": "6", "desc": "", "tags": ["General"]},
+{"jp": "\u4e88\u77e5\u5922", "roma": "yochimu", "english": "", "type": "Merit", "cost": "6", "desc": "", "tags": ["General"]},
+{"jp": "\u53cc\u5b50", "roma": "futago", "english": "Twin", "type": "Merit", "cost": "7", "desc": "", "tags": ["General"]},
+{"jp": "\u6b8b\u5fcd", "roma": "zan-nin", "english": "Scrapped Ninja", "type": "Merit", "cost": "7", "desc": "", "tags": ["General"]},
+{"jp": "\u4e0d\u60f3\u306e\u546a\u3044", "roma": "omowazu no noroi", "english": "", "type": "Merit", "cost": "8", "desc": "", "tags": ["General"]},
+{"jp": "\u6e21\u6765\u4eba\u306e\u8840", "roma": "toraijin no chi", "english": "", "type": "Merit", "cost": "8", "desc": "", "tags": ["General"]},
+{"jp": "\u7834\u5e7b\u306e\u77b3", "roma": "hagen no hitomi", "english": "", "type": "Merit", "cost": "9", "desc": "", "tags": ["General"]},
+{"jp": "\u5b97\u5bb6", "roma": "souke", "english": "", "type": "Merit", "cost": "9", "desc": "", "tags": ["General"]},
+{"jp": "\u4e88\u8a00\u306e\u5b50", "roma": "yogen no ko", "english": "Foretold", "type": "Merit", "cost": "10", "desc": "", "tags": ["General"]},
+{"jp": "\u9577\u547d", "roma": "choumei", "english": "", "type": "Merit", "cost": "10", "desc": "", "tags": ["General"]},
+{"jp": "\u9b54\u6cd5\u306e\u624d\u80fd", "roma": "mahou no sainou", "english": "Magical Genius", "type": "Merit", "cost": "10/20/30", "desc": "", "tags": ["General"]},
+{"jp": "\u5e2b\u5320", "roma": "shishou", "english": "Sensei", "type": "Merit", "cost": "10/20/40", "desc": "", "tags": ["General"]},
+{"jp": "\u611f\u60c5\u306e\u6b20\u843d", "roma": "kanjou no ketsuraku", "english": "Lack of Emotion", "type": "Flaw", "cost": "1", "desc": "When choosing this Flaw, review the twelve EmoBonds on the EmoBond chart, and choose one of them. You cannot take this EmoBond. Whenever this EmoBond's number is rolled on the table, you must pick the opposite EmoBond. However, you can be given this EmoBond through Spoils of Battle conditions and Ninpo effects.", "tags": ["Eng", "General"]},
+{"jp": "\u58eb\u9053", "roma": "shidou", "english": "Code of Chivalry", "type": "Flaw", "cost": "1", "desc": "During battles in the Main Phase when you are not the Scene Player, the participants can refuse you permission to enter the battle. However, if one of the participants is someone you share an EmoBond with, and is outnumbered two to one or greater, you are allowed to use Incursion as normal to assist the outnumbered character.", "tags": ["Eng", "General"]},
+{"jp": "\u6709\u540d", "roma": "yuumei", "english": "Famous", "type": "Flaw", "cost": "2", "desc": "", "tags": ["General"]},
+{"jp": "\u629c\u306b\u5fcd", "roma": "nukenin", "english": "Fugitive", "type": "Flaw", "cost": "2", "desc": "When taking this Flaw, pick one of the other clans. Whenever a ninja from that clan learns your Location, you take one point of Ranged damage. (If they already know your location, you do not take any damage).", "tags": ["Eng", "General"]},
+{"jp": "\u90aa\u604b", "roma": "jaren", "english": "Illicit Love", "type": "Flaw", "cost": "2", "desc": "When choosing this Flaw, pick one of the other characters. Whenever you take an Emo-Bond of \"Affection\" or \"Devotion\" to a character other than the chosen character, you take one point of Ranged damage.", "tags": ["Eng", "General"]},
+{"jp": "\u7570\u7aef", "roma": "itan", "english": "", "type": "Flaw", "cost": "2", "desc": "", "tags": ["General"]},
+{"jp": "\u6b66\u4eba", "roma": "bujin", "english": "", "type": "Flaw", "cost": "2", "desc": "", "tags": ["General"]},
+{"jp": "\u6c17\u307e\u3050\u308c", "roma": "kimagure", "english": "", "type": "Flaw", "cost": "2", "desc": "", "tags": ["General"]},
+{"jp": "\u8ae6\u89b3", "roma": "teikan", "english": "", "type": "Flaw", "cost": "2", "desc": "", "tags": ["General"]},
+{"jp": "\u7d14\u5fc3", "roma": "junshin", "english": "", "type": "Flaw", "cost": "2", "desc": "", "tags": ["General"]},
+{"jp": "\u65e7\u6028", "roma": "kyuuen", "english": "Old Grudge", "type": "Flaw", "cost": "2", "desc": "", "tags": ["General"]},
+{"jp": "\u6b7b\u8005\u306e\u58f0", "roma": "shisha no koe", "english": "", "type": "Flaw", "cost": "2", "desc": "", "tags": ["General"]},
+{"jp": "\u6226\u95d8\u72c2", "roma": "sentou-kyou", "english": "Battle-Crazed", "type": "Flaw", "cost": "2", "desc": "When you are the Scene Player and choose a Combat Scene, you must roll randomly on the Battlefield Table to select the Battlefield.", "tags": ["Eng", "General"]},
+{"jp": "\u51b7\u305f\u3044\u5fc3", "roma": "tsumetai kokoro", "english": "Cold-Hearted", "type": "Flaw", "cost": "3", "desc": "Other characters may take positive EmoBonds with your character, but they may never give you positive Influence bonuses to your checks.", "tags": ["Eng", "General"]},
+{"jp": "\u653f\u6cbb\u7684\u5bfe\u7acb", "roma": "seijiteki tairitsu", "english": "", "type": "Flaw", "cost": "3", "desc": "", "tags": ["General"]},
+{"jp": "\u9762\u6c5a\u3057", "roma": "tsura-yogoshi", "english": "", "type": "Flaw", "cost": "3", "desc": "", "tags": ["General"]},
+{"jp": "\u4fb5\u89e6", "roma": "shinshoku", "english": "", "type": "Flaw", "cost": "3", "desc": "", "tags": ["General"]},
+{"jp": "\u76ee\u6483\u8005", "roma": "mokugekisha", "english": "Witness", "type": "Flaw", "cost": "3", "desc": "", "tags": ["General"]},
+{"jp": "\u6020\u3051\u8005", "roma": "namakemono", "english": "", "type": "Flaw", "cost": "3", "desc": "", "tags": ["General"]},
+{"jp": "\u4e0d\u5fcd", "roma": "shinobazu", "english": "", "type": "Flaw", "cost": "3", "desc": "", "tags": ["General"]},
+{"jp": "\u4eba\u8cea", "roma": "hitojichi", "english": "Hostage", "type": "Flaw", "cost": "4", "desc": "", "tags": ["General"]},
+{"jp": "\u75c5\u9b54", "roma": "byouma", "english": "", "type": "Flaw", "cost": "5", "desc": "", "tags": ["General"]},
+{"jp": "\u5996\u9b54\u306e\u722a\u75d5", "roma": "youma no tsumeato", "english": "", "type": "Merit", "cost": "1", "desc": "", "tags": ["Hunt"]},
+{"jp": "\u795e\u79d8\u7684", "roma": "shinpi-teki", "english": "", "type": "Merit", "cost": "1", "desc": "", "tags": ["Hunt"]},
+{"jp": "\u9ed2\u306e\u66f8\u5eab", "roma": "kuro no shoko", "english": "", "type": "Merit", "cost": "1", "desc": "", "tags": ["Hunt"]},
+{"jp": "\u8b77\u7b26", "roma": "gofu", "english": "", "type": "Merit", "cost": "2", "desc": "", "tags": ["Hunt"]},
+{"jp": "\u6545\u8cb7\u5c4b", "roma": "kobaiya", "english": "", "type": "Merit", "cost": "2", "desc": "", "tags": ["Hunt"]},
+{"jp": "\u9b54\u4eba", "roma": "majin", "english": "", "type": "Merit", "cost": "3", "desc": "", "tags": ["Hunt"]},
+{"jp": "\u6c5a\u308c\u55b0\u3089\u3044", "roma": "kegare kurai", "english": "", "type": "Merit", "cost": "3", "desc": "", "tags": ["Hunt"]},
+{"jp": "\u6b66\u5668\u5c4b", "roma": "bukiya", "english": "", "type": "Merit", "cost": "4", "desc": "", "tags": ["Hunt"]},
+{"jp": "\u5996\u9b54\u5546\u4eba", "roma": "youma shounin", "english": "", "type": "Merit", "cost": "8", "desc": "", "tags": ["Hunt"]},
+{"jp": "\u6b66\u5668\u5eab", "roma": "bukiko", "english": "", "type": "Merit", "cost": "8", "desc": "", "tags": ["Hunt"]},
+{"jp": "\u970a\u7684\u4e0d\u611f\u75c7", "roma": "reiteki fukanshou", "english": "", "type": "Flaw", "cost": "1", "desc": "", "tags": ["Hunt"]},
+{"jp": "\u52a3\u6027\u56e0\u5b50", "roma": "ressei inshi", "english": "", "type": "Flaw", "cost": "3", "desc": "", "tags": ["Hunt"]},
+{"jp": "\u5263\u8c6a", "roma": "kengou", "english": "", "type": "Merit", "cost": "2", "desc": "", "tags": ["Sengoku"]},
+{"jp": "\u6e21\u308a", "roma": "watari", "english": "", "type": "Merit", "cost": "2", "desc": "", "tags": ["Sengoku"]},
+{"jp": "\u3070\u3055\u3089", "roma": "basara", "english": "", "type": "Merit", "cost": "2", "desc": "", "tags": ["Sengoku"]},
+{"jp": "\u5fcd\u5668\u306e\u5999\u624b", "roma": "ninki no myoushu", "english": "", "type": "Merit", "cost": "3", "desc": "", "tags": ["Sengoku"]},
+{"jp": "\u5996\u304b\u3057\u306e\u8840", "roma": "ayakashi no chi", "english": "", "type": "Merit", "cost": "3", "desc": "", "tags": ["Sengoku"]},
+{"jp": "\u6426\u3081\u624b", "roma": "karamete", "english": "", "type": "Merit", "cost": "3", "desc": "", "tags": ["Sengoku"]},
+{"jp": "\u9a4d\u5c06", "roma": "gyoushou", "english": "", "type": "Merit", "cost": "3", "desc": "", "tags": ["Sengoku"]},
+{"jp": "\u89d2\u6301\u3061", "roma": "tsunomochi", "english": "", "type": "Merit", "cost": "3", "desc": "", "tags": ["Sengoku"]},
+{"jp": "\u4f1d\u8aac", "roma": "densetsu", "english": "", "type": "Merit", "cost": "4", "desc": "", "tags": ["Sengoku"]},
+{"jp": "\u9996\u4ee3", "roma": "kubishiro", "english": "", "type": "Flaw", "cost": "1", "desc": "", "tags": ["Sengoku"]},
+{"jp": "\u904e\u4fe1", "roma": "kashin", "english": "", "type": "Flaw", "cost": "2", "desc": "", "tags": ["Sengoku"]},
+{"jp": "\u6ec5\u65e5", "roma": "horobi", "english": "", "type": "Flaw", "cost": "3", "desc": "", "tags": ["Sengoku"]}
+	]
+}
+
+    window.mobileCheck = function() {
+        let check = false;
+        if (navigator.userAgent.indexOf("Mobile") != -1) { 
+            check = true;
+        }
+        return check;
+    };
+
+    class BgBox { 
+        constructor(name, jp, roma, type, cost, description, tags) {
+            this.name = name; 
+            if (this.name == "") {
+                this.name = jp + " (" + roma + ")";
+            }
+            this.type = type;
+            this.cost = cost;
+            this.description = description;
+            this.tags = tags;
+
+            const newDiv = document.createElement('div');
+            newDiv.classList.add("ninpou-box");
+
+            const name_div = document.createElement('div');
+            name_div.classList.add("ninpou-name");
+            name_div.innerText = this.name; // from dat
+            const desc = document.createElement('div');
+            desc.classList.add("ninpou-desc");
+            desc.innerText = this.description;
+            this.tags.forEach(t => {
+                if(t=="Eng"){
+                    name_div.classList.remove("ninpou-name");
+                    name_div.classList.add("ninpou-name-eng");
+                }
+                else if(t=="Hunt"){
+                    desc.innerText += " [Demon Hunt background]";
+                }else if(t=="Sengoku"){
+                    desc.innerText += " [Sengoku background]";
+                }
+            });
+            
+            newDiv.appendChild(name_div);
+
+            const sh_type = document.createElement('div');
+            sh_type.classList.add("subheading");
+            sh_type.innerText = "Type";
+            newDiv.appendChild(sh_type);
+
+            const type_div = document.createElement('div');
+            type_div.classList.add("ninpou-type")
+            type_div.innerText = this.type; // from dat 
+            newDiv.appendChild(type_div);
+
+            const sh_cost = document.createElement('div');
+            sh_cost.classList.add("subheading");
+            //sh_cost.innerText = "Cost/Bonus";
+            if(this.type=="Merit")sh_cost.innerText="Cost";
+            else sh_cost.innerText="Bonus";
+            newDiv.appendChild(sh_cost);
+
+            const cost_div = document.createElement('div');
+            cost_div.classList.add("ninpou-cost-amt")
+            cost_div.innerText = this.cost; // from dat 
+            newDiv.appendChild(cost_div);
+
+            const _br = document.createElement('br')
+            newDiv.appendChild(_br);
+
+            newDiv.appendChild(desc);
+
+            this.div = newDiv;
+        }
+    }
+
+    function RefreshDisplay() { 
+        let total_count = BgJiten.jiten.length;
+        let visible_count = 0;
+
+        document.getElementById("ninpo_display").innerHTML = "";
+
+        let eng = false;
+        let std = false; 
+        let hunt = false;
+        let sengoku = false;
+        if (document.querySelector("#chkEnglishOnly").checked){
+            eng = true;
+        }
+        if (document.querySelector("#chkStandardOnly").checked){
+            std = true;
+        }if (document.querySelector("#chkHuntOnly").checked){
+            hunt = true;
+        }if (document.querySelector("#chkSengokuOnly").checked){
+            sengoku = true;
+        }
+        
+        BgJiten.jiten.forEach(element => {
+            const testbox = new BgBox(element.english, element.jp, element.roma,
+                element.type, element.cost, 
+                element.desc, element.tags
+            );
+            const spc = document.querySelector("#ninpo_display");
+            
+            let safe = false;
+            let is_eng = false;
+            for(let i = 0; i < testbox.tags.length; i++){
+                let t = testbox.tags[i];
+                if(eng){
+                    if(t=="Eng"){
+                        is_eng = true;
+                    }
+                }
+                if(t=="General"){
+                    if(std){safe = true;}else {safe=false;}
+                }
+                if((t == "Hunt")){
+                    if(hunt) {safe = true;} else { safe = false;}
+                }if((t == "Sengoku")){
+                    if(sengoku) {safe = true;} else { safe = false;}
+                }
+            }
+            if(!is_eng && eng) safe = false;
+            //}
+            if(safe){
+                visible_count++;
+                spc.appendChild(testbox.div);
+            }
+
+        });
+        document.getElementById("item_count").innerText = "Total Backgrounds: " + visible_count + " (of " + total_count + ")";
+    }
+    function changeStylesheetRule(stylesheet, selector, property, value) {
+        selector = selector.toLowerCase();
+        property = property.toLowerCase();
+        value = value.toLowerCase();
+        for(var i = 0; i < stylesheet.cssRules.length; i++) {
+            var rule = stylesheet.cssRules[i];
+            if(rule.selectorText === selector) {
+                rule.style[property] = value;
+                return;
+            }
+        }
+        stylesheet.insertRule(selector + " { " + property + ": " + value + "; }", 0);
+    }
+
+    const engOnlyChk = document.getElementById("chkEnglishOnly");
+    engOnlyChk.addEventListener("change", () => { 
+        RefreshDisplay();
+    })
+    const stdOnlyChk = document.getElementById("chkStandardOnly");
+    stdOnlyChk.addEventListener("change", () => { 
+        RefreshDisplay();
+    })
+    const huntOnlyChk = document.getElementById("chkHuntOnly");
+    huntOnlyChk.addEventListener("change", () => { 
+        RefreshDisplay();
+    })
+    const sengokuOnlyChk = document.getElementById("chkSengokuOnly");
+    sengokuOnlyChk.addEventListener("change", () => { 
+        RefreshDisplay();
+    })
+    
+    engOnlyChk.checked = true;
+    stdOnlyChk.checked = true;
+    huntOnlyChk.checked = true;
+    sengokuOnlyChk.checked = true;
+    
+
+    RefreshDisplay();
+
+
+    if(window.mobileCheck()){
+        console.log("mobile detected");
+        document.body.style.transform = "scale(3.5)";
+        document.body.style.transformOrigin = "0 0";
+        document.body.style.maxWidth = window.innerWidth / 4;
+    } else { 
+        changeStylesheetRule(document.styleSheets[0], ".ninpou-box", "float", "left");
+        document.body.style.float = "left";
+    }
+    
+</script>
