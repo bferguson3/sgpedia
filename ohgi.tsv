@@ -1,0 +1,36 @@
+くらまし	kuramashi	Concealment	Strength	All	Ohgi Break checks against Ohgi that have Concealment take a -2 penalty.	Core
+断ち	tachi	Sever	Strength	Critical Hit	Ohgi with Sever deal an additional 1 Close Combat Damage to their target.	Core
+撃ち	uchi	Blast	Strength	Area Attack	Ohgi with Blast deal an additional 1 Ranged Combat Damage to their target.	Core
+貫き	tsuranuki	Pierce	Strength	Critical Hit, Area Attack	Ohgi with Pierce will always do at least 1 damage to their target, even if the target uses Total Defense.	Core
+伸ばし	nobashi	Extend	Strength	Critical Hit, Area Attack	Ohgi with Extend are treated as having 1 additional Range (this does not stack with the effect of the Stretch ninpo).	Core
+滅び	horobi	Destruct	Strength	Critical Hit, Area Attack	Ohgi with Destruct can be used when the owner is targeted with Critical Hit or Area Attack Ohgi. Instead of the normal effect, that Ohgi is nullified. You may nullify the effects of Ohgi with this ability even if you do not have Information on that Ohgi. 	Core
+乱れ	midare	Disrupt	Strength	Critical Hit, Area Attack	Ohgi with Disrupt can add an additional random status ailment to the target in addition to the normal effects.	Core
+定め	sadame	Regulate	Strength	Immortal Body	An Immortal Body Ohgi with Regulate will recover an amount of Life Points equal to 4 minus the number of times Immortal Body has been used (3 for the second time, 2 for the third, etc).	Core
+目覚め	mezame	Awaken	Strength	Immortal Body	Select yourself as the target of this effect when recovering at least 1 Life Point via Immortal Body. For the rest of this scene, when successfully attacking, you may deal an additional 1 Close Combat Damage to your target(s). This effect does not stack.	Core
+鎮め	shizume	Suppress	Strength	Immortal Body	Ohgi with Suppress can expend 1 of the recovering Life Points to remove 1 (and only 1) point of Stain.	Core
+護り	mamori	Protect	Strength	Total Defense	If an attack effect would damage more than 1 character including yourself, then you may extend the effect of Total Defense to up to two people.	Core
+破り	yaburi	Break	Strength	Total Defense	Select one skill category when you choose Break. When you are targeting by a Support type ninpo that uses a skill in that category, you may use Total Defense with Break to nullify that ninpo. Characters may still attempt to Ohgi Break any Ohgi used in this way.	Core
+張り	hari	Tension	Strength	Total Defense	Ohgi with Tension can defend against an additional 1 LFP of damage.	Core
+返し	kaeshi	Counter	Strength	Total Defense, Immortal Body	When Ohgi with Counter are used to defend against or recover at least 1 point of Close Combat Damage, then you may select either your attacker (Total Defense) or yourself (Immortal Body) as the target. You may deal 1 Close Combat Damage to any 1 character within 1 Plot value of the target. 	Core
+流し	nagashi	Brush	Strength	Total Defense, Immortal Body	When Ohgi with Counter are used to defend against or recover at least 1 point of Ranged Combat Damage, then you may select either your attacker (Total Defense) or yourself (Immortal Body) as the target. You may deal 1 Ranged Combat Damage to any 1 character within 3 Plot value of the target. 	Core
+輝き	kagayaki	Glimmer	Strength	Total Success	Ohgi with Glimmer treat their success die roll as a 10. Ohgi with Glimmer cannot be interrupted with Dark Interference, as no die are rolled.	Core
+瞬き	mabataki	Blink	Strength	Total Success	When an Attack check is a success after using Total Success with Blink, then that attack's Dodge check occurs a -3 penalty.	Core
+響き	hibiki	Resound	Strength	Total Success	Total Success Ohgi with Resound can be used even after die are rolled. When used in this way the die value is treated as 10. 	Core
+驚き	odoroki	Surprise	Strength	Dark Interference	Dark Interference Ohgi with Surprise cannot be nullified by the use of tools like Soma Pill or Prayer Seal.	Core
+揺らめき	yurameki	Shake	Strength	Dark Interference	When a character's check is failed due to an Ohgi with Shake, that character additionally takes 1 point of Close Combat Damage.	Core
+続き	tsuzuki	Continuance	Strength	Total Success, Dark Interference	Characters who succeed at any check thanks to an Ohgi with Continuance gain a +2 to their next check as well. Characters who fail at any check thanks to an Ohgi with Continuance gain a -2 to their next check as well.	Core
+増やし	fuyashi	Addition	Strength	Extra Ninpo	Characters with Addition on their Extra Ninpo may gain an additional 1 Attack or Support ninpo.	Core
+減らし	herashi	Reduction	Strength	Extra Ninpo	Characters with Reduction on their Extra Ninpo may use ninpo acquired from Extra Ninpo at -2 cost.	Core
+巡らし	megurashi	Wander	Strength	Extra Ninpo	Characters with Wander on their Extra Ninpo Ohgi may select one additional Attack or Support ninpo from a clan list other than their own (may not select Hiden ninpo).	Core
+回数制限	kaisuu-seigen	Count Limit	Weakness	All	You may only use Ohgi with Count Limit twice per session. If the Ohgi is Extra Ninpo, each learned ninpo may only be used twice per session.	Core
+発動条件	hatsudou-jouken	Conditional Use	Weakness	All except Immortal Body	Ohgi with Conditional Use may only be used if you have 3 or fewer Life Points. Extra Ninpo learned with this weakness may also only be used if you have 3 or fewer Life Points.	Core
+威力低下	iryoku-teika	Power Reduction	Weakness	Critical Hit, Area Attack	Ohgi with Power Reduction deal 1 less Life Point of damage.	Core
+射程低下	shatei-teika	Range Reduction	Weakness	Critical Hit, Area Attack	Ohgi with Range Reduction are treated as if they have 1 less Range.	Core
+妖魔限定	youma-gentei	Youma-Only	Weakness	Critical Hit, Area Attack, Dark Interference	Ohgi with Youma-Only may only be used against Youma or transformed Youma-form ninja.	Core
+人数限定	ninsuu-gentei	People Limit	Weakness	Area Attack	Ohgi with People Limit can only be used on up to 2 targets.	Core
+回復低下	kaifuku-teika	Recovery Reduction	Weakness	Immortal Body	Ohgi with Recovery Reduction recover 2 fewer Life Points.	Core
+体質異常	taishitsu-ijou	Body Abnormality	Weakness	Immortal Body	Immortal Body Ohgi with Body Abnormality cannot recover from Status Ailments. Also, characters with this Weakness do not gain effects from Beads of Life. 	Core
+防御低下	bougyo-teika	Defense Reduction	Weakness	Total Defense	Ohgi with Defense Reduction reduce damage by 1 less.	Core
+脆弱性	zeijaku-sei	Vulnerability	Weakness	Total Defense	When selecting Vulnerability, choose either Close Combat or Ranged Combat Damage. This Ohgi no longer has the ability to nullify that type of damage.	Core
+生命消費	seimei-shouhi	Life Consumption	Weakness	Total Defense, Dark Interference	When using an Ohgi with Life Consumpion, you must consume a number of Life Points equal to the number of times you have used this Ohgi during this session.	Core
+分野限定	bunya-gentei	Category Restriction	Weakness	Total Success, Dark Interference	Select a skill category when selecting this weakness. This Ohgi may only be used with a skill check using a skill in that category. 	Core

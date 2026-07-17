@@ -1,6 +1,6 @@
 <html>
-<style>
 
+<style>
     body { 
         font-family: Arial, Helvetica, sans-serif;
     }
@@ -10,8 +10,8 @@
         margin: 5px;
         padding: 5px;
         
-        width: 450px;
-        height: 400px;
+        width: 300px;
+        height: 325px;
     }
     .ninpou-name { 
         border: 4px;
@@ -38,33 +38,8 @@
         border-color: black;
         background-color: white;
         color: black;
-        height: 155px;
+        height: 200px;
         font-size: 11pt;
-        white-space: pre-line;
-    }
-    .skills-desc { 
-        border: 2px;
-        border-style: double;
-        padding: 5px;
-        border-color: black;
-        background-color: white;
-        color: black;
-        height: 40px;
-        font-size: 11pt;
-        white-space: pre-line;
-    }
-    .note-desc { 
-        border: 2px;
-        border-style: double;
-        padding: 5px;
-        border-color: black;
-        background-color: white;
-        color: black;
-        height: 95px;
-        width: 280px;
-        font-size: 11pt;
-        white-space: pre-line;
-        float: left;
     }
     .ninpou-type { 
         display: inline;
@@ -110,60 +85,19 @@
 		background: #77f;
 		color: #fff;
 	}
-    table { 
-        color:#fff
-    }
-    td, th {
-        border: 3px solid #dddddd;
-        text-align: center;
-    }
-    td { 
-        color:#000;
-        text-align: left;
-    }
-    tr:nth-child(odd) {
-        background-color: #222222;
-    }
-    @media screen and (max-width: 600px){ 
-        thead {
-            display: flex;
-            flex-shrink: 0;
-        }
-         tbody {
-            display: flex;
-        }
-         tr {
-            display: flex;
-            flex-direction: column;
-            flex-shrink: 0;
-        }
-         td,  th {
-            display: block;
-            height:100px;
-        }
-        td { 
-            width: 600px;
-        }
-         caption {
-            display: block;
-        }
-
-    }
 
 </style>
-
 <head>
     <title>Shinobigami Custom Ohgi</title>
     <meta name="description" content="SGPedia is a fan-made Shinobigami wiki for all Shinobigami content, including translations of all ninpo, backgrounds, enemies, expanded settings and character creation rules, and more.">
 </head>
 <body>
     <center>
-        <img src="sglogo.png"/>
-        <div id="top"></div>
+        <img src="sglogo.png"/><br>
         <h1>SGPedia</h1>
         <h2>Shinobigami Custom Ohgi</h2>
-        <font size="1"><a href="mailto:sgpedia@twinngames.com">Contact</a> || <a href="https://ko-fi.com/bent86">Ko-Fi</a> || <a href="https://docs.google.com/spreadsheets/d/1tBcmsQymR8zDugVFaxLmBuc8RL5R2sWtoqnVOotY9f8/edit?usp=sharing">Google Sheets Version</a><br>
-        Last updated: Jul 17 2026 (added Civilians and Personas)</font><br><br>
+        <font size="1"><a href="mailto:sgpedia@twinngames.com">Contact</a> || <a href="https://ko-fi.com/bent86">Ko-Fi</a> || <a href="https://docs.google.com/spreadsheets/d/1Cb3ZFyaZQjJ6TsLiVfCSf21jRXQ-ck9IymdoZ3k2jOM/edit?usp=sharing">Google Sheets Version</a><br>
+        Last updated: Jul 17 2026 (added Civilians and Personas / Custom Ohgi)</font><br><br>
     </center>
     <div id="navigation">
         <center>
@@ -171,19 +105,78 @@
             <a href="backgrounds.html"><button type="button" class="nav-button">Backgrounds</button></a>
             <a href="enemies.html"><button type="button" class="nav-button">Enemies</button></a>
             <a href="regulations.html"><button type="button" class="nav-button">Regulations</button></a>
-            <button type="button" class="nav-button">Sub-Clan Info</button>
+            <a href="subclans.html"><button type="button" class="nav-button">Sub-Clan Info</button></a>
             <a href="scenarios.html"><button type="button" class="nav-button">Scenarios</button></a>
             <br><br>
             <a href="personas.html"><button type="button" class="nav-button-sm">Civilians and Personas</button></a>
             <a href="ohgi.html"><button type="button" class="nav-button-sm-selected">Custom Ohgi</button></a>
             <a href="yoma.html"><button type="button" class="nav-button-sm">Yoma Hunting, Dark Form, Gedo Clans</button></a>
             <br><br>
-            <hr>
         </center>
     </div>
+    <br>
+    <b>Custom Ohgi</b> is an optional rule for players who want more customization options for their Ohgi.<br>
+    <br>
+    To use Custom Ohgi, you must simply select at least one Strength modifier and one Weakness modifier for each Ohgi that you know.<br>
+    Every Strength must be accompanied by one Weakness (e.g. each Ohgi must have an equal number of both).<br>
+    <br>
+    The first Strength (and Weakness) are free. Every additional Strength/Weakness costs 2 experience/merit points to acquire.<br>
+    Strengths and Weaknesses only last for one single session, and then must be re-selected / re-purchased.
+    <br><br>* Ninja with the Lazy Background must have 1 additional Weakness on all Ohgi.
+    <br>
+    <br>
+    <br>
+    <div id="item_count">Total Ohgi Options: </div>
+    <div id="ninpo_display"></div>
 </body>
+
 </html>
+
 <script>
+
+    const OhgiJiten ={
+	"jiten":[
+{"jp": "\u304f\u3089\u307e\u3057", "roma": "kuramashi", "english": "Concealment", "type": "Strength", "desc": "Ohgi Break checks against Ohgi that have Concealment take a -2 penalty.", "tags": ["Core"], "ohgi": "All"},
+{"jp": "\u65ad\u3061", "roma": "tachi", "english": "Sever", "type": "Strength", "desc": "Ohgi with Sever deal an additional 1 Close Combat Damage to their target.", "tags": ["Core"], "ohgi": "Critical Hit"},
+{"jp": "\u6483\u3061", "roma": "uchi", "english": "Blast", "type": "Strength", "desc": "Ohgi with Blast deal an additional 1 Ranged Combat Damage to their target.", "tags": ["Core"], "ohgi": "Area Attack"},
+{"jp": "\u8cab\u304d", "roma": "tsuranuki", "english": "Pierce", "type": "Strength", "desc": "Ohgi with Pierce will always do at least 1 damage to their target, even if the target uses Total Defense.", "tags": ["Core"], "ohgi": "Critical Hit, Area Attack"},
+{"jp": "\u4f38\u3070\u3057", "roma": "nobashi", "english": "Extend", "type": "Strength", "desc": "Ohgi with Extend are treated as having 1 additional Range (this does not stack with the effect of the Stretch ninpo).", "tags": ["Core"], "ohgi": "Critical Hit, Area Attack"},
+{"jp": "\u6ec5\u3073", "roma": "horobi", "english": "Destruct", "type": "Strength", "desc": "Ohgi with Destruct can be used when the owner is targeted with Critical Hit or Area Attack Ohgi. Instead of the normal effect, that Ohgi is nullified. You may nullify the effects of Ohgi with this ability even if you do not have Information on that Ohgi. ", "tags": ["Core"], "ohgi": "Critical Hit, Area Attack"},
+{"jp": "\u4e71\u308c", "roma": "midare", "english": "Disrupt", "type": "Strength", "desc": "Ohgi with Disrupt can add an additional random status ailment to the target in addition to the normal effects.", "tags": ["Core"], "ohgi": "Critical Hit, Area Attack"},
+{"jp": "\u5b9a\u3081", "roma": "sadame", "english": "Regulate", "type": "Strength", "desc": "An Immortal Body Ohgi with Regulate will recover an amount of Life Points equal to 4 minus the number of times Immortal Body has been used (3 for the second time, 2 for the third, etc).", "tags": ["Core"], "ohgi": "Immortal Body"},
+{"jp": "\u76ee\u899a\u3081", "roma": "mezame", "english": "Awaken", "type": "Strength", "desc": "Select yourself as the target of this effect when recovering at least 1 Life Point via Immortal Body. For the rest of this scene, when successfully attacking, you may deal an additional 1 Close Combat Damage to your target(s). This effect does not stack.", "tags": ["Core"], "ohgi": "Immortal Body"},
+{"jp": "\u93ae\u3081", "roma": "shizume", "english": "Suppress", "type": "Strength", "desc": "Ohgi with Suppress can expend 1 of the recovering Life Points to remove 1 (and only 1) point of Stain.", "tags": ["Core"], "ohgi": "Immortal Body"},
+{"jp": "\u8b77\u308a", "roma": "mamori", "english": "Protect", "type": "Strength", "desc": "If an attack effect would damage more than 1 character including yourself, then you may extend the effect of Total Defense to up to two people.", "tags": ["Core"], "ohgi": "Total Defense"},
+{"jp": "\u7834\u308a", "roma": "yaburi", "english": "Break", "type": "Strength", "desc": "Select one skill category when you choose Break. When you are targeting by a Support type ninpo that uses a skill in that category, you may use Total Defense with Break to nullify that ninpo. Characters may still attempt to Ohgi Break any Ohgi used in this way.", "tags": ["Core"], "ohgi": "Total Defense"},
+{"jp": "\u5f35\u308a", "roma": "hari", "english": "Tension", "type": "Strength", "desc": "Ohgi with Tension can defend against an additional 1 LFP of damage.", "tags": ["Core"], "ohgi": "Total Defense"},
+{"jp": "\u8fd4\u3057", "roma": "kaeshi", "english": "Counter", "type": "Strength", "desc": "When Ohgi with Counter are used to defend against or recover at least 1 point of Close Combat Damage, then you may select either your attacker (Total Defense) or yourself (Immortal Body) as the target. You may deal 1 Close Combat Damage to any 1 character within 1 Plot value of the target. ", "tags": ["Core"], "ohgi": "Total Defense, Immortal Body"},
+{"jp": "\u6d41\u3057", "roma": "nagashi", "english": "Brush", "type": "Strength", "desc": "When Ohgi with Counter are used to defend against or recover at least 1 point of Ranged Combat Damage, then you may select either your attacker (Total Defense) or yourself (Immortal Body) as the target. You may deal 1 Ranged Combat Damage to any 1 character within 3 Plot value of the target. ", "tags": ["Core"], "ohgi": "Total Defense, Immortal Body"},
+{"jp": "\u8f1d\u304d", "roma": "kagayaki", "english": "Glimmer", "type": "Strength", "desc": "Ohgi with Glimmer treat their success die roll as a 10. Ohgi with Glimmer cannot be interrupted with Dark Interference, as no die are rolled.", "tags": ["Core"], "ohgi": "Total Success"},
+{"jp": "\u77ac\u304d", "roma": "mabataki", "english": "Blink", "type": "Strength", "desc": "When an Attack check is a success after using Total Success with Blink, then that attack's Dodge check occurs a -3 penalty.", "tags": ["Core"], "ohgi": "Total Success"},
+{"jp": "\u97ff\u304d", "roma": "hibiki", "english": "Resound", "type": "Strength", "desc": "Total Success Ohgi with Resound can be used even after die are rolled. When used in this way the die value is treated as 10. ", "tags": ["Core"], "ohgi": "Total Success"},
+{"jp": "\u9a5a\u304d", "roma": "odoroki", "english": "Surprise", "type": "Strength", "desc": "Dark Interference Ohgi with Surprise cannot be nullified by the use of tools like Soma Pill or Prayer Seal.", "tags": ["Core"], "ohgi": "Dark Interference"},
+{"jp": "\u63fa\u3089\u3081\u304d", "roma": "yurameki", "english": "Shake", "type": "Strength", "desc": "When a character's check is failed due to an Ohgi with Shake, that character additionally takes 1 point of Close Combat Damage.", "tags": ["Core"], "ohgi": "Dark Interference"},
+{"jp": "\u7d9a\u304d", "roma": "tsuzuki", "english": "Continuance", "type": "Strength", "desc": "Characters who succeed at any check thanks to an Ohgi with Continuance gain a +2 to their next check as well. Characters who fail at any check thanks to an Ohgi with Continuance gain a -2 to their next check as well.", "tags": ["Core"], "ohgi": "Total Success, Dark Interference"},
+{"jp": "\u5897\u3084\u3057", "roma": "fuyashi", "english": "Addition", "type": "Strength", "desc": "Characters with Addition on their Extra Ninpo may gain an additional 1 Attack or Support ninpo.", "tags": ["Core"], "ohgi": "Extra Ninpo"},
+{"jp": "\u6e1b\u3089\u3057", "roma": "herashi", "english": "Reduction", "type": "Strength", "desc": "Characters with Reduction on their Extra Ninpo may use ninpo acquired from Extra Ninpo at -2 cost.", "tags": ["Core"], "ohgi": "Extra Ninpo"},
+{"jp": "\u5de1\u3089\u3057", "roma": "megurashi", "english": "Wander", "type": "Strength", "desc": "Characters with Wander on their Extra Ninpo Ohgi may select one additional Attack or Support ninpo from a clan list other than their own (may not select Hiden ninpo).", "tags": ["Core"], "ohgi": "Extra Ninpo"},
+{"jp": "\u56de\u6570\u5236\u9650", "roma": "kaisuu-seigen", "english": "Count Limit", "type": "Weakness", "desc": "You may only use Ohgi with Count Limit twice per session. If the Ohgi is Extra Ninpo, each learned ninpo may only be used twice per session.", "tags": ["Core"], "ohgi": "All"},
+{"jp": "\u767a\u52d5\u6761\u4ef6", "roma": "hatsudou-jouken", "english": "Conditional Use", "type": "Weakness", "desc": "Ohgi with Conditional Use may only be used if you have 3 or fewer Life Points. Extra Ninpo learned with this weakness may also only be used if you have 3 or fewer Life Points.", "tags": ["Core"], "ohgi": "All except Immortal Body"},
+{"jp": "\u5a01\u529b\u4f4e\u4e0b", "roma": "iryoku-teika", "english": "Power Reduction", "type": "Weakness", "desc": "Ohgi with Power Reduction deal 1 less Life Point of damage.", "tags": ["Core"], "ohgi": "Critical Hit, Area Attack"},
+{"jp": "\u5c04\u7a0b\u4f4e\u4e0b", "roma": "shatei-teika", "english": "Range Reduction", "type": "Weakness", "desc": "Ohgi with Range Reduction are treated as if they have 1 less Range.", "tags": ["Core"], "ohgi": "Critical Hit, Area Attack"},
+{"jp": "\u5996\u9b54\u9650\u5b9a", "roma": "youma-gentei", "english": "Youma-Only", "type": "Weakness", "desc": "Ohgi with Youma-Only may only be used against Youma or transformed Youma-form ninja.", "tags": ["Core"], "ohgi": "Critical Hit, Area Attack, Dark Interference"},
+{"jp": "\u4eba\u6570\u9650\u5b9a", "roma": "ninsuu-gentei", "english": "People Limit", "type": "Weakness", "desc": "Ohgi with People Limit can only be used on up to 2 targets.", "tags": ["Core"], "ohgi": "Area Attack"},
+{"jp": "\u56de\u5fa9\u4f4e\u4e0b", "roma": "kaifuku-teika", "english": "Recovery Reduction", "type": "Weakness", "desc": "Ohgi with Recovery Reduction recover 2 fewer Life Points.", "tags": ["Core"], "ohgi": "Immortal Body"},
+{"jp": "\u4f53\u8cea\u7570\u5e38", "roma": "taishitsu-ijou", "english": "Body Abnormality", "type": "Weakness", "desc": "Immortal Body Ohgi with Body Abnormality cannot recover from Status Ailments. Also, characters with this Weakness do not gain effects from Beads of Life. ", "tags": ["Core"], "ohgi": "Immortal Body"},
+{"jp": "\u9632\u5fa1\u4f4e\u4e0b", "roma": "bougyo-teika", "english": "Defense Reduction", "type": "Weakness", "desc": "Ohgi with Defense Reduction reduce damage by 1 less.", "tags": ["Core"], "ohgi": "Total Defense"},
+{"jp": "\u8106\u5f31\u6027", "roma": "zeijaku-sei", "english": "Vulnerability", "type": "Weakness", "desc": "When selecting Vulnerability, choose either Close Combat or Ranged Combat Damage. This Ohgi no longer has the ability to nullify that type of damage.", "tags": ["Core"], "ohgi": "Total Defense"},
+{"jp": "\u751f\u547d\u6d88\u8cbb", "roma": "seimei-shouhi", "english": "Life Consumption", "type": "Weakness", "desc": "When using an Ohgi with Life Consumption, you must consume a number of Life Points equal to the number of times you have used this Ohgi during this session.", "tags": ["Core"], "ohgi": "Total Defense, Dark Interference"},
+{"jp": "\u5206\u91ce\u9650\u5b9a", "roma": "bunya-gentei", "english": "Category Restriction", "type": "Weakness", "desc": "Select a skill category when selecting this weakness. This Ohgi may only be used with a skill check using a skill in that category. ", "tags": ["Core"], "ohgi": "Total Success, Dark Interference"}
+	]
+}
+
+
+
 
     window.mobileCheck = function() {
         let check = false;
@@ -193,6 +186,118 @@
         return check;
     };
 
+    class BgBox { 
+        constructor(name, jp, roma, type, description, tags, ohgi) {
+            this.name = name; 
+            if (this.name == "") {
+                this.name = jp + " (" + roma + ")";
+            }
+            this.type = type;
+            this.description = description;
+            this.tags = tags;
+            this.ohgi = ohgi;
+
+            const newDiv = document.createElement('div');
+            newDiv.classList.add("ninpou-box");
+
+            const name_div = document.createElement('div');
+            name_div.classList.add("ninpou-name");
+            name_div.innerText = this.name; // from dat
+            const desc = document.createElement('div');
+            desc.classList.add("ninpou-desc");
+            desc.innerText = this.description;
+
+            name_div.addEventListener("mouseover", function(){
+                name_div.style.color = "#ff2";
+                name_div.style.padding = "1.5px";
+                //name_div.style.fontSize = "91%";
+                name_div.innerText = jp + " (" + roma + ")";
+                
+            });
+            name_div.addEventListener("mouseleave", function() { 
+                name_div.style.color = "#fff";
+                
+                name_div.style.padding = "5px";
+                //name_div.style.fontSize = "larger";
+                name_div.innerText = name;
+                tags.forEach(t => {
+                    if(t == "Eng"){
+                        name_div.style.color = "#aaf"
+                    }
+                });
+            });
+
+            this.tags.forEach(t => {
+                if(t=="Eng"){
+                    name_div.classList.remove("ninpou-name");
+                    name_div.classList.add("ninpou-name-eng");
+                }
+                else if(t=="Hunt"){
+                    desc.innerText += " [Demon Hunt background]";
+                }else if(t=="Sengoku"){
+                    desc.innerText += " [Sengoku background]";
+                }
+            });
+            
+            newDiv.appendChild(name_div);
+
+            const sh_type = document.createElement('div');
+            sh_type.classList.add("subheading");
+            sh_type.innerText = "Type";
+            newDiv.appendChild(sh_type);
+
+            const type_div = document.createElement('div');
+            type_div.classList.add("ninpou-type")
+            type_div.innerText = this.type; // from dat 
+            newDiv.appendChild(type_div);
+
+            const _br = document.createElement('br')
+            newDiv.appendChild(_br);
+            const sh_cost = document.createElement('div');
+            sh_cost.classList.add("subheading");
+            //sh_cost.innerText = "Cost/Bonus";
+            //if(this.type=="Merit")sh_cost.innerText="Cost";
+            sh_cost.innerText="Ohgi";
+            newDiv.appendChild(sh_cost);
+
+            const cost_div = document.createElement('div');
+            cost_div.classList.add("ninpou-cost-amt")
+            cost_div.innerText = this.ohgi; // from dat 
+            newDiv.appendChild(cost_div);
+
+            const _br2 = document.createElement('br')
+            newDiv.appendChild(_br2);
+
+            newDiv.appendChild(desc);
+
+            this.div = newDiv;
+        }
+    }
+
+    function RefreshDisplay() { 
+        let total_count = OhgiJiten.jiten.length;
+        let visible_count = 0;
+
+        document.getElementById("ninpo_display").innerHTML = "";
+
+        
+        OhgiJiten.jiten.forEach(element => {
+            //constructor(name, jp, roma, type, description, tags)
+            const testbox = new BgBox(element.english, element.jp, element.roma,
+                element.type, element.desc, element.tags, element.ohgi
+            );
+            const spc = document.querySelector("#ninpo_display");
+            
+            let safe = true;
+            //}
+            if(safe){
+                visible_count++;
+                spc.appendChild(testbox.div);
+            }
+
+        });
+        document.getElementById("item_count").innerText = "Total Ohgi Modifiers: " + visible_count;// + " (of " + total_count + ")";
+    }
     function changeStylesheetRule(stylesheet, selector, property, value) {
         selector = selector.toLowerCase();
         property = property.toLowerCase();
@@ -207,7 +312,11 @@
         stylesheet.insertRule(selector + " { " + property + ": " + value + "; }", 0);
     }
 
-    //console.log(document.styleSheets);
+    
+
+    RefreshDisplay();
+
+
     if(window.mobileCheck()){
         console.log("mobile detected");
         document.body.style.transform = "scale(3.5)";
