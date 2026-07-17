@@ -30,6 +30,42 @@
             <hr>
         </center>
     </div>
+WIP
 </body>
 </html>
-WIP
+<script>
+
+    window.mobileCheck = function() {
+        let check = false;
+        if (navigator.userAgent.indexOf("Mobile") != -1) { 
+            check = true;
+        }
+        return check;
+    };
+
+    function changeStylesheetRule(stylesheet, selector, property, value) {
+        selector = selector.toLowerCase();
+        property = property.toLowerCase();
+        value = value.toLowerCase();
+        for(var i = 0; i < stylesheet.cssRules.length; i++) {
+            var rule = stylesheet.cssRules[i];
+            if(rule.selectorText === selector) {
+                rule.style[property] = value;
+                return;
+            }
+        }
+        stylesheet.insertRule(selector + " { " + property + ": " + value + "; }", 0);
+    }
+
+    
+    if(window.mobileCheck()){
+        console.log("mobile detected");
+        document.body.style.transform = "scale(3.5)";
+        document.body.style.transformOrigin = "0 0";
+        document.body.style.maxWidth = window.innerWidth / 4;
+    } else { 
+        changeStylesheetRule(document.styleSheets[0], ".ninpou-box", "float", "left");
+        document.body.style.float = "left";
+    }
+    
+</script>
