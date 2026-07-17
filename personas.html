@@ -1,18 +1,117 @@
 <html>
 
+<style>
+    table { 
+        color:#fff
+    }
+    td, th {
+        border: 3px solid #dddddd;
+        text-align: center;
+    }
+    td { 
+        color:#000;
+        text-align: left;
+    }
+    tr:nth-child(odd) {
+        background-color: #222222;
+    }
+    body { 
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .ninpou-box { 
+        border: 4px;
+        border-style:double;
+        margin: 5px;
+        padding: 5px;
+        
+        width: 300px;
+        height: 350px;
+    }
+    .ninpou-name { 
+        border: 4px;
+        border-style: solid;
+        padding: 5px;
+        border-color: black;
+        background-color: rgb(67, 66, 66);
+        color: white;
+        font-size: larger;
+    }
+    .ninpou-name-eng { 
+        border: 4px;
+        border-style: solid;
+        padding: 5px;
+        border-color: black;
+        background-color: rgb(67, 66, 66);
+        color: rgb(183, 183, 255);
+        font-size: larger;
+    }
+    .ninpou-desc { 
+        border: 2px;
+        border-style: double;
+        padding: 5px;
+        border-color: black;
+        background-color: white;
+        color: black;
+        height: 220px;
+        font-size: 11pt;
+    }
+    .ninpou-type { 
+        display: inline;
+        padding-right: 10px;
+    }
+    .subheading { 
+        padding: 3px;
+        line-height: 175%;
+        border-style:solid;
+        display: inline;
+        background-color: rgb(67, 66, 66);
+        color:white;
+    }
+    .ninpou-range-amt { 
+        padding: 3px;
+        padding-right: 10px;
+        display: inline;
+    }
+    .ninpou-cost-amt { 
+        padding: 3px;
+        display: inline;
+    }
+    .nav-button { 
+		font-size: 150%;
+		font-family: 'Times New Roman', Times, serif;
+	}
+    .nav-button-sm { 
+		font-size: 125%;
+		font-family: 'Times New Roman', Times, serif;
+	}
+	.nav-button:hover { 
+		background-color: #f77;
+	}
+	.nav-button-selected { 
+		font-size: 150%;
+		font-family: 'Times New Roman', Times, serif;
+		background: #77f;
+		color: #fff;
+	}
+    .nav-button-sm-selected { 
+		font-size: 125%;
+		font-family: 'Times New Roman', Times, serif;
+		background: #77f;
+		color: #fff;
+	}
+
+</style>
 <head>
-    <link rel="stylesheet" href="sgpedia.css">
-    <title>Shinobigami Personas and Enigmas</title>
+    <title>Shinobigami Civilians and Personas</title>
     <meta name="description" content="SGPedia is a fan-made Shinobigami wiki for all Shinobigami content, including translations of all ninpo, backgrounds, enemies, expanded settings and character creation rules, and more.">
 </head>
 <body>
     <center>
-        <img src="sglogo.png"/>
-        <div id="top"></div>
+        <img src="sglogo.png"/><br>
         <h1>SGPedia</h1>
-        <h2>Shinobigami Personas and Enigmas List</h2>
-        <font size="1"><a href="mailto:sgpedia@twinngames.com">Contact</a> || <a href="https://ko-fi.com/bent86">Ko-Fi</a> || <a href="https://docs.google.com/spreadsheets/d/1tBcmsQymR8zDugVFaxLmBuc8RL5R2sWtoqnVOotY9f8/edit?usp=sharing">Google Sheets Version</a><br>
-        Last updated: Jul 16 2026</font><br><br>
+        <h2>Shinobigami Civilians and Personas</h2>
+        <font size="1"><a href="mailto:sgpedia@twinngames.com">Contact</a> || <a href="https://ko-fi.com/bent86">Ko-Fi</a> || <a href="https://docs.google.com/spreadsheets/d/1Cb3ZFyaZQjJ6TsLiVfCSf21jRXQ-ck9IymdoZ3k2jOM/edit?usp=sharing">Google Sheets Version</a><br>
+        Last updated: Jul 17 2026 (added Civilians and Personas)</font><br><br>
     </center>
     <div id="navigation">
         <center>
@@ -20,19 +119,126 @@
             <a href="backgrounds.html"><button type="button" class="nav-button">Backgrounds</button></a>
             <a href="enemies.html"><button type="button" class="nav-button">Enemies</button></a>
             <a href="regulations.html"><button type="button" class="nav-button">Regulations</button></a>
-            <button type="button" class="nav-button">Sub-Clan Info</button>
+            <a href="subclans.html"><button type="button" class="nav-button">Sub-Clan Info</button></a>
             <a href="scenarios.html"><button type="button" class="nav-button">Scenarios</button></a>
             <br><br>
-            <a href="personas.html"><button type="button" class="nav-button-sm-selected">Personas and Enigmas</button></a>
-            <a href="ohgimagic.html"><button type="button" class="nav-button-sm">Ohgi Parts and Magic</button></a>
+            <a href="personas.html"><button type="button" class="nav-button-sm-selected">Civilians and Personas</button></a>
+            <a href="ohgi.html"><button type="button" class="nav-button-sm">Custom Ohgi</button></a>
             <a href="yoma.html"><button type="button" class="nav-button-sm">Yoma Hunting, Dark Form, Gedo Clans</button></a>
             <br><br>
-            <hr>
         </center>
     </div>
+    <br>
+    <h3>Creating Civilian (non-Ninja) Characters</h3>
+    Civilians are non-ninja characters which can optionally be created as a Player Character, or used by the GM as NPCs.<br>
+    Civilians have their own <b>Conviction</b> table:
+    <br>
+    <br>
+<table>
+    <tr>
+        <th>1</th>
+        <th>2</th>
+        <th>3</th>
+        </tr>
+    <tr>
+        <td><b>PEACFUL:</b> You just want to live your life. You protect your Secret no matter what, and do what you can to not have it be revealed.</td>
+        <td><b>DEVOTED:</b> Your spent your life in the pursuit of Ninja and their underworld. You do everything in your power to discover Secrets and reveal them.</td>
+        <td><b>OPPORTUNIST:</b> You try to use the ninja for your own personal gain. Your goal is to manipulate the other PCs to your side.</td>
+    </tr>
+    <tr>
+        <th>4</th>
+        <th>5</th>
+        <th>6</th>
+    </tr>
+        <td><b>JUSTICE:</b> You protect justice and do good wherever you can. Your goal is to eradicate all evil from the world.</td>
+        <td><b>SOCIAL:</b> You seek friends, lovers, and family. Your convictions involve forming close connections with others.</td>
+        <td><b>REVENGE:</b> You despise the ninja, and do everything in your power to deal them harm. </td>
+    </tr>
+</table><br>
+    Civilians do not have a "Mission" and "Secret" like ninja characters. Instead they have a "Cover" and "Truth". Their "Truth" is one or more Persona, as listed below.
+    <br>Their Cover can be anything the player wishes.<br>
+    <br>Players who wish to play as a Civilian may take <b>two Persona at character creation</b>.<br>
+    For 10 experience/merit points they can acquire a third Persona.<br>The fourth costs 20, the the fifth costs 50, and each consecutive costs an additional 50 (100, 150, and so on).<br>
+    <br>Civilians pick one skill category specialty and <b>six skills</b>.<br>
+    Civilians do not know ninpo, generally do not excel at participating in combat. <b>During combat their Plot score is considered 0.</b> They can use Close Combat Attack using any skill as normal, but only against other characters whose Plot score is 0. They may always be targeted with attacks from ninja regardless of range. <br>
+    <br>Civilians begin with <b>3</b> of any of the three base ninja tools.
+    <br><br>
+    There are three types of Civilian: Walking Disaster, Propagator, and Outsider.<br>
+    <b>Walking Disasters</b> may acquire Persona of the same name multiple times.<br>
+    <b>Propagators</b> are treated as Prizes during game sessions. The first person to reveal their Truth becomes "the contracted". This contract can be moved to another player, if this civilian is willing, by the other player winning over the current contracted player in combat, and choosing to take this civilian as a prize.<br>
+    <b>Outsiders</b> have a variety of abilities, and these Truths are usually revealed when using these abilities.<br>
+    <br>
+    A civilian may have multiple of any Persona type, but may only take Persona of the same name if it is a "Walking Disaster" persona.
+    <br><br>
+    <b>Demonblade</b> are a special type of civilian who has the Demonblade persona. They can transform into a weapon for use by the contracted (i.e. whomever reveals the Demonblade Truth first). This effect allows both characters to roll 2D6 for Attack checks in combat, and select whoever's die they desire. Characters who are not contracted with this civilian, but are in posession of them in Demonblade form, can forcibly attempt to use them as a weapon, but they take 1 Life Point of damage each round. Additionally, civilians in Demonblade form must roll 1D6 at the end of each round. If that number is less than or equal to the number of rounds passed since beginning the transformation, they take 1 Life Point of damage. While transformed, the only action civilians can take is modify checks with their Bond modifiers.
+    <br><br><b>Magic</b> is a special ability that civilians with the Magic User persona and at least one skill in the Sorcery category can use. When using magic, the cvilian may select one effect from the standard Ohgi effects (not including Extra Ninpo) and must consume one Bond, ninja tool, or Secret (as listed below) in order to activate. Once a particular thing has been used to activate magic, you may not use it again this session (e.g. you may not use Critical Hit by consuming Murderous Intent twice). The range of Critical Hit is 1, and Area Attack is 3 (remember civilian's Plot is always 0).<br>
+    <br>
+    <table>
+        <tr><b>Magic Cost Table<br></b></tr>
+        <tr><b>Critical Hit</b>: Murderous Intent / Friendship / Love (towards the target)<br> </tr>    
+        <tr><b>Area Attack:</b> Anger / Loyalty / Envy / Admiration & Inferiority both<br></tr>
+        <tr><b>Immortal Body:</b> Bead of Life / Devotion / Inferiority<br></tr>
+        <tr><b>Perfect Defense:</b> Mistrust / Love, Friendship or Loyalty (any one) towards the target<br></tr>
+        <tr><b>Dark Interference</b>: Prayer Seal / Contempt / Inferiority / Target's secret<br></tr>
+        <tr><b>Perfect Success</b>: Soma Pill / Empathy / Admiration / any 2 positive Bonds</tr>
+    </table>
+    <br>
+    <hr>
+    <div id="controls">
+        <input type="checkbox" id="chkPersonas" />Show Personas<br><br>
+        
+        <hr>
+    </div>
+    <div id="item_count">Total Backgrounds: </div>
+    <div id="ninpo_display"></div>
 </body>
+
 </html>
+
 <script>
+
+    const PersonaJiten = {
+	"jiten":[
+{"jp": "\u60aa\u4eba", "roma": "akunin", "english": "Evildoer", "category": "Walking Disaster", "desc": "When this Truth is revealed, select all characters appearing in the current scene other than the owner of this Truth as targets. Select one negative Bond that the owner of this Truth has. All targets gain that Bond towards the owner of this Truth (if they already have a Bond then it is changed to the selected Bond).", "tags": ["Core", "Persona"]},
+{"jp": "\u60aa\u5922", "roma": "akumu", "english": "Nightmare", "category": "Walking Disaster", "desc": "When this Truth is revealed, whoever revealed this Truth is the target. The owner of this Truth may apply one status effect of their choosing to the target.", "tags": ["Core", "Persona"]},
+{"jp": "\u904b\u547d\u306e\u4eba", "roma": "unmei-no-hito", "english": "Fated One", "category": "Walking Disaster", "desc": "When this Truth is revealed, if this Truth's owner was not the one who revealed it, then whoever revealed it becomes the target. If the owner of this Truth does not complete their Mission (or True Mission, if they have one), then the target is treated as failing their Mission as well. If the target and the owner of this Truth complete their missions they both gain 2 experience points.", "tags": ["Core", "Persona"]},
+{"jp": "\u602a\u76d7", "roma": "kaitou", "english": "Phantom Thief", "category": "Walking Disaster", "desc": "When this Truth is revealed, the one who reveals this Truth becomes the target. The owner of this Truth may steal 1 ninja tool from the target (no special ninja tools, and the target gets to choose which tool). ", "tags": ["Core", "Persona"]},
+{"jp": "\u544a\u767d", "roma": "kokuhaku", "english": "Confession", "category": "Walking Disaster", "desc": "When acquiring this Truth, select one character other than this Truth's owner, and one Bond type. When this Truth is revealed, the owner of this Truth gains that Bond against the target (if a Bond already exists then it is changed). When the game is over, if the owner of this Truth and the target both have the same Bond towards each other, the owner of this Truth gains 2 experience points.", "tags": ["Core", "Persona"]},
+{"jp": "\u4e9b\u7d30\u306a\u5618", "roma": "sasai-na-uso", "english": "White Lie", "category": "Walking Disaster", "desc": "When acquiring this Truth, select and make note one of any age, gender, school, or faith that you wish. When this Truth is revealed, the owner of this Truth is revealed or changed to what was noted.", "tags": ["Core", "Persona"]},
+{"jp": "\u6b7b\u795e", "roma": "shinigami", "english": "Reaper", "category": "Walking Disaster", "desc": "When this Truth is revealed, whoever reveals this Truth becomes the target. The owner of this Truth deals 1 Close Combat Damage to the target.", "tags": ["Core", "Persona"]},
+{"jp": "\u9003\u4ea1\u8005", "roma": "toubousha", "english": "Escapee", "category": "Walking Disaster", "desc": "Up until the Climax phase, if this Truth is revealed, the owner of this Truth obtains 1 of any ninja tool (not including special tools). If revealed during the Climax instead, the owner of this Truth gains any combination they wish ", "tags": ["Core", "Persona"]},
+{"jp": "\u8089\u89aa", "roma": "nikushin", "english": "Close Relation", "category": "Walking Disaster", "desc": "When this Truth is revealed, the one who reveals this Truth becomes the target. The target, until the end of the session, takes a -2 penalty to all Attack and Dodge checks against the owner of this Truth.", "tags": ["Core", "Persona"]},
+{"jp": "\u66b4\u9732", "roma": "bakuro", "english": "Tattle-Tale", "category": "Walking Disaster", "desc": "When this Truth is revealed, the owner of this Truth selects one character as the target. The owner of this Truth can make known the target's Secret.", "tags": ["Core", "Persona"]},
+{"jp": "\u5fa9\u8b90\u8005", "roma": "fukushuu-sha", "english": "Revenger", "category": "Walking Disaster", "desc": "When this Truth is revealed, as long as the owner did not reveal this Truth, then whomever revealed the Truth becomes the target. Perform an attack against hte target, and if successful, in additional to the normal effects then the target takes an additional 2 Close Combat Damage. Also, if victorious at least once in combat, they gain 1 experience point.", "tags": ["Core", "Persona"]},
+{"jp": "\u9b45\u60d1", "roma": "miwaku", "english": "Siren", "category": "Walking Disaster", "desc": "When this Truth is revealed, the character who revealed the truth and all characters in the scene (other than the owner of this Truth) become the target. The owner of this Truth selects any positive Bond. All targets gain that Bond against the owner of this Truth (if they already have a Bond then it is changed). ", "tags": ["Core", "Persona"]},
+{"jp": "\u547d\u306e\u5668", "roma": "inochi-no-utsuwa", "english": "Life Container", "category": "Propagator", "desc": "Each time the contracted acquires a Bond towards someone, they gain a Life Point (and slot).", "tags": ["Core", "Persona"]},
+{"jp": "\u547d\u306e\u6ce2\u52d5", "roma": "inochi-no-hadou", "english": "Life Wave", "category": "Propagator", "desc": "The contracted may either recover 1 LFP or 1 status ailment once per drama scene or once per combat scene.", "tags": ["Core", "Persona"]},
+{"jp": "\u5965\u4f1d\u66f8", "roma": "oudensho", "english": "Ohgi Scroll", "category": "Propagator", "desc": "When acquiring this Truth, select one Ohgi strength. If that strength is usable by the contracted for their Ohgi, then they may use that strength.", "tags": ["Core", "Persona"]},
+{"jp": "\u904e\u53bb", "roma": "kako", "english": "Past", "category": "Propagator", "desc": "Those that have this Truth may, in addition to the one allowed by a flashback during the Climax phase, reveal one additional Truth. Also, those that have this Truth may use the flashback effect against the contracted's skill or attack checks.", "tags": ["Core", "Persona"]},
+{"jp": "\u546a\u8a5b", "roma": "juso", "english": "Grudge", "category": "Propagator", "desc": "When this Truth is revealed, if this Truth's owner has a contract, the contracted is the target. This character may apply 2 of any status ailments to the target. No effect if there is no contract.", "tags": ["Core", "Persona"]},
+{"jp": "\u615f\u54ed", "roma": "doukoku", "english": "Lamentation", "category": "Propagator", "desc": "When this character is obeying an order by the contracted and needs to make a check using their Bond modifier, that modifier is doubled (e.g. +1 or -1 becomes +2 or -2). ", "tags": ["Core", "Persona"]},
+{"jp": "\u7206\u5f3e", "roma": "bakudan", "english": "Bomb", "category": "Propagator", "desc": "When this Truth is revealed, if the owner of this Truth has a contract, the contracted is the target. Deal 1D6-1 (minimum 0) damage to the contracted. (This has no effect if there is no contract.)", "tags": ["Core", "Persona"]},
+{"jp": "\u79d8\u4f1d\u66f8", "roma": "hidensho", "english": "Secret Scroll", "category": "Propagator", "desc": "When acquiring this Truth, select any two ninpo out of the generic ninpo list and any one primary clan list. The contracted may learn those ninpo. ", "tags": ["Core", "Persona"]},
+{"jp": "\u6b66\u904b", "roma": "bu'un", "english": "Luck in Battle", "category": "Propagator", "desc": "The contracted's fumble score in combat is reduced by 1. ", "tags": ["Core", "Persona"]},
+{"jp": "\u9b54\u4eed", "roma": "majin", "english": "Demonblade", "category": "Propagator", "desc": "This character is transformed into the special ninja tool Demonblade (p141), and can be used by the contracted.", "tags": ["Core", "Persona"]},
+{"jp": "\u9b54\u529b\u6e90", "roma": "maryokugen", "english": "Source of Magic", "category": "Propagator", "desc": "The maximum ninpo cost that the contracted may use each round is increased by 2.", "tags": ["Core", "Persona"]},
+{"jp": "\u4f9d\u308a\u4ee3", "roma": "yori-shiro", "english": "Divine Icon", "category": "Propagator", "desc": "When the contracted loses Life Points, those that have this Truth may choose to lose the same amount of Life Points instead in place of the contracted.", "tags": ["Core", "Persona"]},
+{"jp": "\u82f1\u96c4", "roma": "eiyuu", "english": "Hero", "category": "Outsider", "desc": "When the owner of this Truth successfully attacks, if this Truth has not been revealed, this effect may be used: The target of the attack may not attempt a Dodge check. Also, after this Truth is revealed, those attempting to Dodge the owner of this Truth's attacks have an additional -1 to their Dodge check.", "tags": ["Core", "Persona"]},
+{"jp": "\u738b\u8005", "roma": "ouja", "english": "Royal", "category": "Outsider", "desc": "May be used when other characters have a positive Bond with the owner of this Truth. Select one character as the target. The target must make a Manipulation check. If they have the Loyalty or Devotion Bond with the owner of this Truth, they take a -3 penalty to the check. If it fails, they must obey the command of the owner of this Truth (they may only do actions normally permitted by the rules). This effect can only be used once per session.", "tags": ["Core", "Persona"]},
+{"jp": "\u5e30\u9084\u8005", "roma": "kikansha", "english": "Returner", "category": "Outsider", "desc": "May be used when someone uses an Ohgi. The owner of this Truth may consume one Life oint to negate the effects of the Ohgi. This may be used only once per round.", "tags": ["Core", "Persona"]},
+{"jp": "\u5b88\u8b77\u7cbe\u970a", "roma": "shugo-seirei", "english": "Guardian Spirit", "category": "Outsider", "desc": "When this Truth is revealed, if the owner was not the one to reveal it, the one who revealed this Truth becomes the target. When revealed, the owner's ninpo, ohgi, background, Bonds etc. can no longer be targeted or acquired. Also, the owner of this Truth may no longer target or acquire the target's ninpo, ohgi, background, Bonds, etc.", "tags": ["Core", "Persona"]},
+{"jp": "\u4eba\u9020\u751f\u547d", "roma": "jinzou-seimei", "english": "Artificial Life", "category": "Outsider", "desc": "The owner of this Truth can still use skills or ninpo after losing Life Points, or being Paralyzed or Cursed. When using a skill or ninpo that would ordinarily be prevented, you must reveal this Truth.", "tags": ["Core", "Persona"]},
+{"jp": "\u5fcd\u8005\u72e9\u308a", "roma": "ninja-gari", "english": "Ninja-Hunter", "category": "Outsider", "desc": "May be used when the owner of this Truth successfully attacks a ninja-type character. Instead of the normal effects, they may deal 1D6 Close Combat Damage to the target. Also, the owner of this Truth deals an additional 1 Close Combat Damage if the target has a negative Bond towards the owner of this Truth.", "tags": ["Core", "Persona"]},
+{"jp": "\u534a\u5996", "roma": "han'you", "english": "Half-Yoma", "category": "Outsider", "desc": "When acquiring this Truth, select any two Yoma ninpo. The owner of this Truth may learn those ninpo. Also, the owner of this Truth may transform into Yoma form. This Truth is revealed whenever they use magic, Yoma ninpo, or transform.", "tags": ["Core", "Persona"]},
+{"jp": "\u5206\u795e", "roma": "bunshin", "english": "Doppelganger", "category": "Outsider", "desc": "May be used at the start of a scene, or at the beginning of a round of combat. By consuming 1 Life Point, this character may target 1 other character appearing in this scene as the target. For the rest of the scene, this character's data is treated as if they were the target (e.g. if they are a ninja-type character, this character can participate in combat using their skills, etc). However, Life Points and Information do not change and stay as they are. This character may also not use ninja tools or unrevealed Ohgi when in this form.", "tags": ["Core", "Persona"]},
+{"jp": "\u9b54\u6cd5\u4f7f\u3044", "roma": "mahou-tsukai", "english": "Magic-User", "category": "Outsider", "desc": "Only characters that have at least one skill in the Sorcery category may acquire this Truth. The owner of this Truth can use Magic (p142). When using Magic, reveal this Truth.", "tags": ["Core", "Persona"]},
+{"jp": "\u540d\u63a2\u5075", "roma": "meitantei", "english": "Famous Detective", "category": "Outsider", "desc": "The owner of this Truth can use this ability in place of an attack. Select one skill you know, and any number of characters that know your Secret as the target. The targets must make a skill check of the skill you selected. Those that fail take 1 Close Combat Damage.", "tags": ["Core", "Persona"]},
+{"jp": "\u4ea1\u8005", "roma": "mouja", "english": "Dead", "category": "Outsider", "desc": "The owner of this Truth can use this ability when they must lose Life Points and this Truth has yet to be revealed. This character can nullify the Life Point loss. Also, after this Truth is revealed, if the owner of this Truth takes 2 or more damage from a character with a positive Bond towards the owner of this Truth then that damage is reduced by 1. ", "tags": ["Core", "Persona"]},
+{"jp": "\u5143\u5fcd\u8005", "roma": "moto-ninja", "english": "Former Ninja", "category": "Outsider", "desc": "When acquiring this Truth, select 2 ninpo from the standard ninpo list and any one of the standard six clans lists (you may not select ninpo that require Chunin-gashira or higher). The owner of this Truth knows those ninpo as well as Close Combat Attack. The owner of this truth may attack and choose plot values when in battle as other ninja characters do. However, they may only select Plot of up to 4. When they use any ninpo or participate in combat, this Truth is revealed.", "tags": ["Core", "Persona"]}
+	]
+}
+
+
 
     window.mobileCheck = function() {
         let check = false;
@@ -42,6 +248,110 @@
         return check;
     };
 
+    class BgBox { 
+        constructor(name, jp, roma, category, description, tags) {
+            this.name = name; 
+            if (this.name == "") {
+                this.name = jp + " (" + roma + ")";
+            }
+            this.category = category;
+            this.description = description;
+            this.tags = tags;
+
+            const newDiv = document.createElement('div');
+            newDiv.classList.add("ninpou-box");
+
+            const name_div = document.createElement('div');
+            name_div.classList.add("ninpou-name");
+            name_div.innerText = this.name; // from dat
+            const desc = document.createElement('div');
+            desc.classList.add("ninpou-desc");
+            desc.innerText = this.description;
+
+            name_div.addEventListener("mouseover", function(){
+                name_div.style.color = "#ff2";
+                name_div.style.padding = "1.5px";
+                name_div.innerText = jp + " (" + roma + ")";
+                
+            });
+            name_div.addEventListener("mouseleave", function() { 
+                name_div.style.color = "#fff";
+                name_div.style.padding = "5px";
+                name_div.innerText = name;
+                tags.forEach(t => {
+                    if(t == "Eng"){
+                        name_div.style.color = "#aaf"
+                    }
+                });
+            });
+
+            this.tags.forEach(t => {
+                if(t=="Eng"){
+                    name_div.classList.remove("ninpou-name");
+                    name_div.classList.add("ninpou-name-eng");
+                }
+                else if(t=="Hunt"){
+                    desc.innerText += " [Demon Hunt background]";
+                }else if(t=="Sengoku"){
+                    desc.innerText += " [Sengoku background]";
+                }
+            });
+            
+            newDiv.appendChild(name_div);
+
+            const sh_type = document.createElement('div');
+            sh_type.classList.add("subheading");
+            sh_type.innerText = "Category";
+            newDiv.appendChild(sh_type);
+
+            const type_div = document.createElement('div');
+            type_div.classList.add("ninpou-type")
+            type_div.innerText = this.category; // from dat 
+            newDiv.appendChild(type_div);
+
+            const _br = document.createElement('br')
+            newDiv.appendChild(_br);
+
+            newDiv.appendChild(desc);
+
+            this.div = newDiv;
+        }
+    }
+
+    function RefreshDisplay() { 
+        let total_count = PersonaJiten.jiten.length;
+        let visible_count = 0;
+
+        document.getElementById("ninpo_display").innerHTML = "";
+
+        let personas = false;
+        let enigmas = false; 
+        if (document.querySelector("#chkPersonas").checked){
+            personas = true;
+        }
+        PersonaJiten.jiten.forEach(element => {
+            //(name, jp, roma, category, description, tags) {
+            const testbox = new BgBox(element.english, element.jp, element.roma, element.category, element.desc, element.tags
+            );
+            const spc = document.querySelector("#ninpo_display");
+            
+            let safe = false;
+            for(let i = 0; i < testbox.tags.length; i++){
+                let t = testbox.tags[i];
+                if(personas){
+                   if(t == "Persona") safe = true;
+                }
+                
+            }
+
+            if(safe){
+                visible_count++;
+                spc.appendChild(testbox.div);
+            }
+
+        });
+        document.getElementById("item_count").innerText = "Total: " + visible_count + " (of " + total_count + ")";
+    }
     function changeStylesheetRule(stylesheet, selector, property, value) {
         selector = selector.toLowerCase();
         property = property.toLowerCase();
@@ -56,7 +366,15 @@
         stylesheet.insertRule(selector + " { " + property + ": " + value + "; }", 0);
     }
 
+    const personasChk = document.getElementById("chkPersonas");
+    personasChk.addEventListener("change", () => { 
+        RefreshDisplay();
+    })
+    personasChk.checked = true;
     
+    RefreshDisplay();
+
+
     if(window.mobileCheck()){
         console.log("mobile detected");
         document.body.style.transform = "scale(3.5)";

@@ -9,8 +9,8 @@
         border-style:double;
         margin: 5px;
         padding: 5px;
-        width: 300px;
-        height: 325px;
+        width: 310px;
+        height: 365px;
     }
     .ninpou-name { 
         border: 4px;
@@ -37,7 +37,7 @@
         border-color: black;
         background-color: white;
         color: black;
-        height: 200px;
+        height: 240px;
         font-size: 11pt;
     }
     .ninpou-type { 
@@ -104,7 +104,7 @@
         <h1>SGPedia</h1>
         <h2>Shinobigami Ninpo-Jiten</h2>
         <font size="1"><a href="mailto:sgpedia@twinngames.com">Contact</a> || <a href="https://ko-fi.com/bent86">Ko-Fi</a> || <a href="https://docs.google.com/spreadsheets/d/1tBcmsQymR8zDugVFaxLmBuc8RL5R2sWtoqnVOotY9f8/edit?usp=sharing">Google Sheets Version</a><br>
-        Last updated: Jul 16 2026</font><br><br>
+        Last updated: Jul 17 2026 (added Civilians and Personas)</font><br><br>
     </center>
 	<div id="navigation">
         <center>
@@ -115,8 +115,8 @@
             <a href="subclans.html"><button type="button" class="nav-button">Sub-Clan Info</button></a>
             <a href="scenarios.html"><button type="button" class="nav-button">Scenarios</button></a>
             <br><br>
-            <a href="personas.html"><button type="button" class="nav-button-sm">Personas and Enigmas</button></a>
-            <a href="ohgimagic.html"><button type="button" class="nav-button-sm">Ohgi Parts and Magic</button></a>
+            <a href="personas.html"><button type="button" class="nav-button-sm">Civilians and Personas</button></a>
+            <a href="ohgi.html"><button type="button" class="nav-button-sm">Custom Ohgi</button></a>
             <a href="yoma.html"><button type="button" class="nav-button-sm">Yoma Hunting, Dark Form, Gedo Clans</button></a>
             <br><br>
         </center>
@@ -729,11 +729,13 @@
             name_div.innerText = this.name; // from dat
             name_div.addEventListener("mouseover", function(){
                 name_div.style.color = "#ff2";
+                name_div.style.padding = "1.5px";
                 name_div.innerText = jp + " (" + roma + ")";
                 
             });
             name_div.addEventListener("mouseleave", function() { 
                 name_div.style.color = "#fff";
+                name_div.style.padding = "5px";
                 if (name == ""){
                     // do nothing
                 }
