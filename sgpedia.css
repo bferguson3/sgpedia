@@ -96,6 +96,9 @@
 	.nav-button:hover { 
 		background-color: #f77;
 	}
+    .nav-button-sm:hover { 
+		background-color: #f77;
+	}
 	.nav-button-selected { 
 		font-size: 150%;
 		font-family: 'Times New Roman', Times, serif;

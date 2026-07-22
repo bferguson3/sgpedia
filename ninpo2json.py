@@ -1,6 +1,6 @@
 import json 
 
-f = open("all_ninpou.tsv", "r")
+f = open("gedoyomaweapons.tsv", "r")
 dat = f.read()
 f.close()
 

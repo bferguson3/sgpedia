@@ -1,0 +1,535 @@
+<html>
+
+<style>
+    body { 
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .ninpou-box { 
+        border: 4px;
+        border-style:double;
+        margin: 5px;
+        padding: 5px;
+        width: 310px;
+        height: 365px;
+    }
+    .ninpou-name { 
+        border: 4px;
+        border-style: solid;
+        padding: 5px;
+        border-color: black;
+        background-color: rgb(67, 66, 66);
+        color: white;
+        font-size: larger;
+    }
+    .ninpou-name-eng { 
+        border: 4px;
+        border-style: solid;
+        padding: 5px;
+        border-color: black;
+        background-color: rgb(67, 66, 66);
+        color:#aaf;
+        font-size: larger;
+    }
+    .ninpou-desc { 
+        border: 2px;
+        border-style: double;
+        padding: 5px;
+        border-color: black;
+        background-color: white;
+        color: black;
+        height: 240px;
+        font-size: 11pt;
+    }
+    .ninpou-type { 
+        display: inline;
+        padding-right: 10px;
+    }
+    .subheading { 
+        padding: 3px;
+        line-height: 175%;
+        border-style:solid;
+        display: inline;
+        background-color: rgb(67, 66, 66);
+        color:white;
+    }
+    .ninpou-range-amt { 
+        padding: 3px;
+        padding-right: 10px;
+        display: inline;
+    }
+    .ninpou-cost-amt { 
+        padding: 3px;
+        display: inline;
+    }
+	.nav-button { 
+		font-size: 150%;
+		font-family: 'Times New Roman', Times, serif;
+	}
+    .nav-button-sm { 
+		font-size: 125%;
+		font-family: 'Times New Roman', Times, serif;
+	}
+	.nav-button:hover { 
+		background-color: #f77;
+	}
+    .nav-button-sm:hover { 
+		background-color: #f77;
+	}
+	.nav-button-selected { 
+		font-size: 150%;
+		font-family: 'Times New Roman', Times, serif;
+		background: #77f;
+		color: #fff;
+	}
+    .searchBoxClass { 
+        width: 300px;
+        height: 30px;
+    }
+    .searchButtonClass { 
+        height: 30px;
+        width: 60px;
+    }
+    .nav-button-sm-selected { 
+		font-size: 125%;
+		font-family: 'Times New Roman', Times, serif;
+		background: #77f;
+		color: #fff;
+	}
+    table { 
+        color:#fff
+    }
+    td, th {
+        border: 3px solid #dddddd;
+        text-align: center;
+    }
+    td { 
+        color:#000;
+        text-align: left;
+    }
+    tr:nth-child(odd) {
+        background-color: #222222;
+    }
+    
+
+</style>
+<head>
+    <title>Shinobigami Ninpo-Jiten</title>
+    <meta name="description" content="SGPedia is a fan-made Shinobigami wiki for all Shinobigami content, including translations of all ninpo, backgrounds, enemies, expanded settings and character creation rules, and more.">
+</head>
+<body>
+    <center>
+        <img src="sglogo.png"/>
+        <h1>SGPedia</h1>
+        <h2>Shinobigami Ninpo-Jiten</h2>
+        <font size="1"><a href="mailto:sgpedia@twinngames.com">Contact</a> || <a href="https://ko-fi.com/bent86">Ko-Fi</a> || <a href="https://docs.google.com/spreadsheets/d/1tBcmsQymR8zDugVFaxLmBuc8RL5R2sWtoqnVOotY9f8/edit?usp=sharing">Google Sheets Version</a><br>
+        Last updated: Jul 22 2026 (added most of Youma page)</font><br><br>
+    </center>
+	<div id="navigation">
+        <center>
+            <button type="button" class="nav-button">All Ninpo</button>
+            <a href="backgrounds.html"><button type="button" class="nav-button">Backgrounds</button></a>
+            <a href="enemies.html"><button type="button" class="nav-button">Enemies</button></a>
+            <a href="regulations.html"><button type="button" class="nav-button">Regulations</button></a>
+            <a href="subclans.html"><button type="button" class="nav-button">Sub-Clan Info</button></a>
+            <a href="scenarios.html"><button type="button" class="nav-button">Scenarios</button></a>
+            <br><br>
+            <a href="personas.html"><button type="button" class="nav-button-sm">Civilians and Personas</button></a>
+            <a href="ohgi.html"><button type="button" class="nav-button-sm">Custom Ohgi</button></a>
+            <a href="youma.html"><button type="button" class="nav-button-sm-selected">Youma Hunts / Gedo Clans</button></a>
+            <br><br>
+        </center>
+    </div>
+    
+        <br>
+        <br>
+        <h2>Youma Hunt Missions</h2>
+        In <b>Youma Hunting</b> scenarios, there is always a primary Youma (fey, devil, oni) that is the primary enemy for the scenario.<br>
+        The goal of these scenarios is to defeat the Youma.<br><br>
+        Every Youma hunt scenario must provide a <b>Youma weakness</b>. This is a special condition for killing the Youma, which may be anything from bathing a Vampire in daylight, to showing a Medusa her own reflection. These are marked down as the Youma's <b>secret</b>.<br><br>
+        There are two Youma Hunt scenario types. The first, <b>Cooperative</b>, usually have <b>high difficulty</b> Youma since the players are meant to mostly work together. The <b>competitive</b> (aka <b>versus</b>) scenarios generally have <b>low difficulty</b> Youma, since they are more meant to be tackled by a single player while competing or fighting with others.
+        <br><br>Most Youma have <b>limited immortality</b>, meaning they can only be killed in accordance to their weakness by performing specific actions. <b><i>Unless the condition is met when reducing said Youma's Life Points to 0, then that attack's effects are nullified.</i></b> Some common conditions include:<br>
+        <br><b>Specific target</b>: A certain portion of the Youma, such as its eyes or mouth, are its weak point. By taking a <b>-2 penalty</b> to your attack checks you may declare a targeted attack.<br>
+        <b>Specific damage type</b>: Some Youma can only be killed by Close Combat damage, or Ranged Damage. Take note of what abilities and damage capabilities the party has when creating these Youma.<br>
+        <b>Specific character type</b>: This Youma may only be killed by a certain sex, specific ninja clan, or even character with a specific Bond towards the Youma.<br>
+        <b>Specific Prize:</b> This Youma needs a specific Prize, usually some type of weapon, in order to defeat it. This is one of the most commonly used weaknesses.<br>
+        <b>Damage resistance:</b> Some Youma may need conditions met before they can be damaged, such as defeating all of their minions.<br>
+        <b>Location or time:</b> Some Youma may only be able to be hurt in the daytime, or perhaps if the battlefield is Underwater.<br>
+        <br>
+        Given the unpredictability of Shinobigami sessions, you may determine that a Youma, even if not defeated, has been "temporarily sealed away" thanks to the efforts of the players. For instance, if a Youma's Life Points have been reduced to 0 but it is impossible to meet its weakness condition this session, it might be a good idea to give the players a victory and bring the Youma back next session.
+        <br><br>There are two main types of <b>Boss Youma</b>, which are <b>Feral</b> and <b>Legion</b>. 
+        <br><br><b>Feral</b> types generally act on their own and do not have associations outside of servants and underlings. They gain an <b>additional attack</b> opportunity in combat after resolving Plot 0 characters (or <b>two additional attacks</b> if they are High-class). They can also attempt a free check at the end of each cycle/combat round of any skill of the GMs choosing to <b>recover from any Status Ailments</b>.
+        <br><br><b>Legion</b> types can call the aid of other Youma. At the end of each round, if they have <b>less than 3 allies</b>, they can summon 1 of a pre-selected low-grade Youma type (called <b>Reinforcements</b>). Additionally, Legion may select one other low-grade (if mid-grade) or one mid-grade (if high-grade) Youma type as their <b>Vanguard</b>. Vanguard units have 1 additional Life Point and 1 additional ninpo. 
+        <br><br>Youma ninpo <b>may only be used by Youma, not by PCs.</b>
+        <br><br><h2>Dark Form</h2>
+        PCs that have the Dark Form Background can transform into their Youma form once each drama or combat scene.
+        <br>This effect lasts until the end of the scene and simply requires the player to announce it.<br><br>
+        Transforming requires the player to mark one Life Point box out on their character sheet as <b>Stain</b>. The Life Point box chosen must not already be lost, and cannot be an "extra" Life Point. Life Points lost in this way cannot be recovered by normal means, and remain lost until the end of the session. 
+        <br><br>While transformed, <b>all skill categories are usable</b> even if access was lost due to Life Point loss.
+        <br><br><b>Each time a character transforms</b>, they roll 1D6 on the <b>Mutations</b> table below, and mark the mutation on their character sheet. Each subsequent transformation causes a new, different mutation (continue rolling until a new mutation is acquired).
+        <br><br>
+        <table>
+    <tr>
+        <th>1</th>
+        <th>2</th>
+        <th>3</th>
+        </tr>
+    <tr>
+        <td>Roll 1D6 and acquire the designated Youma ninpo from Youma Ninpo List A. (This is treated as a different mutation while ninpo remain).</td>
+        <td>Roll 1D6 and acquire the designated Youma ninpo from Youma Ninpo List B. (This is treated as a different mutation while ninpo remain).</td>
+        <td>Roll 1D6 and acquire the designated Youma ninpo from Youma Ninpo List C. (This is treated as a different mutation while ninpo remain).</td>
+    </tr>
+    <tr>
+        <th>4</th>
+        <th>5</th>
+        <th>6</th>
+    </tr>
+        <td> The usable cost of ninpo for each round is increased by 3. Also, gain the Vibrato ninpo.</td>
+        <td> You deal an additional 2 Close Combat damage with Close Combat Attack.</td>
+        <td> Dodge checks against you and Ohgi Break checks against you take a -1 penalty.</td>
+    <tr>
+    </tr>
+</table><br>
+Youma Ninpo List A: 1) Shudder; 2) Spirited Away; 3) Nightingale; 4) Hunting Dog; 5) When-We-Hunt; 6) Crazybones<br>
+Youma Ninpo List B: 1) Flying Squirrel; 2) Artifact Spirit; 3) See-Through; 4) Kodama; 5) Nue; 6) Scalper<br>
+Youma Ninpo List C: 1) All-Vision; 2) Thirst; 3) Troll Spit; 4)  Poltergeist; 5) Devilfire; 6) Leecher<br>
+        <br><h2>Youma Weapons</h2>
+        <b>Weapons</b> are specific special equipment that can either be crafted by those with certain Backgrounds (like the Blacksmith) or are acquired during Youma Hunt missions.<br>
+        <br>Youma Weapons, <b>unless their maintenance cost is paid</b> in merit/experience points at the end of each session, are lost and are not usable next session.<br><br>
+        <h2>Gedo Clans</h2>
+        The <b>Gedo clans</b>, or cabal clans, are specific clans, often of Youma or related ninja, that are exclusively for enemy NPCs.<br>
+        <b>WIP</b><br><br>
+        <hr>
+    <div id="controls">
+        <input type="checkbox" id="chkGedo" />Show Gedo clan ninpo<br>
+        <input type="checkbox" id="chkWeapons" />Show Youma Weapons<br>
+        <input type="checkbox" id="chkYouma" />Show Youma-only ninpo<br>
+        
+        
+        <hr>
+    </div>
+	<div id="item_count">Total Ninpo: </div>
+    <div id="ninpo_display"></div>
+</body>
+
+</html>
+
+<script>
+
+    const NinpoJiten = {
+	"jiten":[
+{"jp": "\u96fb\u78c1\u7d50\u754c", "roma": "denji-kekkai", "english": "Electric Barrier", "skill": "Engineering", "cost": "3", "range": "-", "type": "Support", "desc": "May be used in combat instead of attacking your opponent. On a successful Engineering check, you may change the battlefield to Sky-high. For the rest of this combat, as long as the battlefield is Sky-high, all characters participating in combat may only select Plot scores of up to 3.", "tags": ["Gedo", "ACES"]},
+{"jp": "\u6307\u540d\u624b\u914d", "roma": "shimei-tehai", "english": "Wanted Poster", "skill": "Rumor Mongering", "cost": "0", "range": "-", "type": "Support", "desc": "May be used in Drama scenes. Select any character as the target. On a successful Rumo Mongering check, the target's Cover becomes Escapee. When that character appears in a Combat scene, one AH-XX Weedeater will appear, and it will attack the target and their allies. This effect lasts until the target or their allies are victorious against this ninpo's user in combat. This effect does not stack. This ninpo may target characters not appearing in this scene.", "tags": ["Gedo", "ACES"]},
+{"jp": "\u6226\u8853\u7206\u6483", "roma": "senjutsu-bakugeki", "english": "Strategic Bombardment", "skill": "Tactics", "cost": "0", "range": "-", "type": "Support", "desc": "May be used in Drama scenes which you do not appear. On a successful Tactics check, all characters appearing in this scene are the target. All targets take 1 Ranged Combat damage.", "tags": ["Gedo", "ACES"]},
+{"jp": "\u4f7f\u3044\u9b54", "roma": "tsukaima", "english": "Familiar", "skill": "Summoning", "cost": "2", "range": "-", "type": "Support", "desc": "Select one Low-Grade Youma Enemy when learning this ninpo. On a successful Summoning check, starting on the next round, that Youma appears as your Follower. This ninpo can only be used once per combat.", "tags": ["Gedo", "Ring", "Nobility"]},
+{"jp": "\u8ee2\u79fb", "roma": "ten'i", "english": "Transfer", "skill": "Summoning", "cost": "0", "range": "-", "type": "Support", "desc": "May be used on your turn in combat. On a successful Summoning check, you may drop from this combat. You are not considered to have lost the combat when using this ninpo to drop.", "tags": ["Gedo", "Ring", "Nobility"]},
+{"jp": "\u6307\u8f2a\u306e\u5951\u7d04", "roma": "yubiwa-no-keiyaku", "english": "Contract of the Ring", "skill": "None", "cost": "0", "range": "-", "type": "Equip", "desc": "Select one Mid-Grade Youma when learning this ninpo. You may use that Youma's recommended Ohgi (following normal usage constraints). The skill check for that Ohgi becomes Summoning. You may only use this effect once per session.", "tags": ["Gedo", "Ring", "Nobility"]},
+{"jp": "\u72c2\u4fe1\u8005", "roma": "kyoushinsha", "english": "Fanatic", "skill": "Torture", "cost": "0", "range": "-", "type": "Support", "desc": "May be used in Drama scenes. All characters other than you appearing in this scene are the target. On a successful Torture check, the targets gain one negative Bond towards the user of this ninpo of their choice.", "tags": ["Gedo", "Sin-Eaters"]},
+{"jp": "\u82e6\u884c\u8005", "roma": "kugyousha", "english": "Penitent", "skill": "None", "cost": "0", "range": "-", "type": "Equip", "desc": "On a successful attack against a character with a negative Bond towards you, you may deal 1 Close Combat damage in addition to the normal effects. ", "tags": ["Gedo", "Sin-Eaters"]},
+{"jp": "\u4e0d\u6b7b\u8005", "roma": "fushisha", "english": "Undying", "skill": "None", "cost": "0", "range": "-", "type": "Equip", "desc": "Each combat your Life Points are restored to its maximum value.", "tags": ["Gedo", "Sin-Eaters"]},
+{"jp": "\u6f23", "roma": "sazanami", "english": "Ripple", "skill": "Apparel", "cost": "0", "range": "-", "type": "Support", "desc": "May be used when someone acquires your Secret (may not be used if they already know your Secret). Select one character that acquired your Secret as the target. On a successful Apparel check, the target transforms to a Youma and gains the Dark Form Background. The Background remains until the end of the session, then disappears.", "tags": ["Gedo", "Dragoncourt"]},
+{"jp": "\u89e6\u624b", "roma": "akushu", "english": "Tentacle", "skill": "None", "cost": "0", "range": "-", "type": "Equip", "desc": "All of your Close Combat Attack ninpo gain +1 range.", "tags": ["Gedo", "Dragoncourt"]},
+{"jp": "\u6c34\u65cf", "roma": "suizoku", "english": "Water Tribe", "skill": "None", "cost": "0", "range": "-", "type": "Equip", "desc": "On a successful attack while Underwater, in addition to the normal effects you may deal an additional 1 Close Combat damage.", "tags": ["Gedo", "Dragoncourt"]},
+{"jp": "\u5996\u7956", "roma": "youso", "english": "Fey Ancestors", "skill": "None", "cost": "0", "range": "-", "type": "Support", "desc": "May be used on your turn. You may change into Youma form and recover from any 1 Status Ailment.", "tags": ["Gedo", "Ouroboros"]},
+{"jp": "\u7e41\u6b96", "roma": "hanshoku", "english": "Breeding", "skill": "Apparel", "cost": "0", "range": "-", "type": "Support", "desc": "May be used at the end of combat, after you are forced to drop. On a successful Apparel check, the victor of that combat gains Fey Ancestors, and their mission becomes \"Live as one with the Ouroboros clan\". This effect continues if the user of this ninpo dies, or the afflicted passes a Recovery check. If this effect continues until the end of the session, then that character permanently becomes a Youma NPC.", "tags": ["Gedo", "Ouroboros"]},
+{"jp": "\u5171\u6709", "roma": "kyouyuu", "english": "Sharing", "skill": "None", "cost": "0", "range": "-", "type": "Equip", "desc": "Ninpo known by any characters with the  \"Live as one with the Ouroboros clan\" mission may be used as if they were your own (limit of only 1 ninpo of each type). Ninpo with * may only be learned once.", "tags": ["Gedo", "Ouroboros"]},
+{"jp": "\u5fdc\u7528", "roma": "ouyou", "english": "Application", "skill": "None", "cost": "0", "range": "-", "type": "Equip", "desc": "When this character uses a ninja tool, you may use that tool as if it were any of the three basic ninja tools.", "tags": ["Gedo", "Hyakki"]},
+{"jp": "\u5668\u60f3", "roma": "kisou", "english": "Drafting", "skill": "None", "cost": "0", "range": "-", "type": "Equip", "desc": "This character automatically succeeds at an Attack check (not a Special. Result, if needed, becomes 10). The Dodge check automatically fails (no Fumble score. If needed, the result is 4).", "tags": ["Gedo", "Hyakki"]},
+{"jp": "\u767e\u5668", "roma": "hyakki", "english": "Multi-Use", "skill": "None", "cost": "0", "range": "-", "type": "Equip", "desc": "When this ninpo is acquired, select either 2 of the basic ninja tools, or one Youma weapon with a Cost of 1 or less. At the start of this session, you gain those item(s). Youma weapons gained in this way may not be carried over to the next session by paying their cost.", "tags": ["Gedo", "Hyakki"]},
+{"jp": "\u6b7b\u970a\u7c89", "roma": "zombi pauda", "english": "Zombie Powder", "skill": "", "cost": "1", "range": "", "type": "Weapon", "desc": "May be used on your turn. You may transform into Youma form. Also, Civilians and other Plot-restricted enemies if using this weapon and transformed may select Plot score just like other ninja. This weapon is destroyed upon use.", "tags": ["Youma", "Weapon", "Hunt"]},
+{"jp": "\u6f6e\u6e80\u73e0", "roma": "shiomitsu-dama", "english": "Saltwater Pearl", "skill": "", "cost": "1", "range": "", "type": "Weapon", "desc": "May be used at the beginning of each round of combat. Change the battlefield to Underwater. This weapon is destroyed upon use. Those with the Blacksmith Background can obtain this Youma weapon via consuming the corpse of a Water-type Enemy (Mermaid, Kappa, etc.) as a material.", "tags": ["Youma", "Weapon", "Hunt"]},
+{"jp": "\u9854\u7121\u306e\u9762", "roma": "kaonashi-no-men", "english": "Faceless Visage", "skill": "", "cost": "1", "range": "", "type": "Weapon", "desc": "May be used at the end of a session when performing a Control check. You gain +2 to that check. This effect can only be used once per session.", "tags": ["Youma", "Weapon", "Hunt"]},
+{"jp": "\u5996\u76ae\u7d19", "roma": "youhishi", "english": "Fey Parchment", "skill": "", "cost": "1", "range": "", "type": "Weapon", "desc": "May be used when the owner of this Youma weapon is challenged to combat by a Youma character in the Main Phase. You may forcibly end the combat. There is no victor of this combat. This weapon is destroyed after use. When ending combat in this way, you may also change the Youma characters' current target to make them attack another character instead.", "tags": ["Youma", "Weapon", "Hunt"]},
+{"jp": "\u9aa8\u5203", "roma": "kotsujin", "english": "Boneblade", "skill": "", "cost": "1", "range": "", "type": "Weapon", "desc": "May be used when Total Defense is used against the owner of this weapon's Critical Hit or other attack ninpo, Even if all Life Point damage from the attack is nullified, the target takes at least 1 LFP of damage.", "tags": ["Youma", "Weapon", "Hunt"]},
+{"jp": "\u602a\u515c", "roma": "kaito", "english": "Bestial Helm", "skill": "", "cost": "1", "range": "", "type": "Weapon", "desc": "May be used when the owner of this weapon is targeted by Critical Hit or Area Attack.The amount of Life Points lost is reduced by 1.", "tags": ["Youma", "Weapon", "Hunt"]},
+{"jp": "\u5e7d\u547d\u4e39", "roma": "yuumeitan", "english": "Spirit Canoe", "skill": "", "cost": "1", "range": "", "type": "Weapon", "desc": "May be used at any time. May recover either 2 Life Points or all Status Ailments. This weapon is destroyed after use. Abilities usable when using a Bead of Life may also be used at this time.", "tags": ["Youma", "Weapon", "Hunt"]},
+{"jp": "\u751f\u4f53\u9283", "roma": "seitaijou", "english": "Living Cannon", "skill": "", "cost": "2", "range": "", "type": "Weapon", "desc": "The owner of this ninpo may use the Ranged Attack ninpo. The skill check for Ranged Attack is determined when acquiring the Prize.", "tags": ["Youma", "Weapon", "Hunt"]},
+{"jp": "\u795e\u9762\u7621", "roma": "jinmen-sou", "english": "Divine Scars", "skill": "", "cost": "2", "range": "", "type": "Weapon", "desc": "The total usable ninpo cost in one round is increased by 3 when owning this weapon.", "tags": ["Youma", "Weapon", "Hunt"]},
+{"jp": "\u843d\u4ed4", "roma": "otoshigo", "english": "Fallen Child", "skill": "", "cost": "2", "range": "", "type": "Weapon", "desc": "The owner of this ninpo may use the Mob Attack ninpo. The skill check for Mob Attack is determined when acquiring the Prize.", "tags": ["Youma", "Weapon", "Hunt"]},
+{"jp": "\u9b3c\u624b\u888b", "roma": "oni-tebukuro", "english": "Demon Glove", "skill": "", "cost": "2", "range": "", "type": "Weapon", "desc": "May be used after performing a successful Close Combat Attack. May deal 1 Close Combat damage to the target in addition to the normal effects. This weapon may be acquired by those with the Blacksmith background by consuming the corpse of a Youma with the Unholy Strength or Engineering skills.", "tags": ["Youma", "Weapon", "Hunt"]},
+{"jp": "\u7206\u8840", "roma": "bakuketsu", "english": "Blood Burst", "skill": "", "cost": "2", "range": "", "type": "Weapon", "desc": "May be used in combat upon death. You may add the Area Effect Ohgi to your Final Attack or Confession. The skill check for this is determined when using this ability. This weapon is destroyed upon use.", "tags": ["Youma", "Weapon", "Hunt"]},
+{"jp": "\u5916\u6cd5\u7089", "roma": "gehouro", "english": "Underworld Hearth", "skill": "", "cost": "2", "range": "", "type": "Weapon", "desc": "May be used in combat during your turn. If you have taken any status ailments or Backlash, you may consume 1 Life Point to negate one of those effects. This ability may only be used once per round. Those with the Blacksmith Background can create this weapon by consuming the corpse of a Youma that has the Survival or Cooking skills.", "tags": ["Youma", "Weapon", "Hunt"]},
+{"jp": "\u5f7c\u65b9\u3088\u308a\u306e\u58f0", "roma": "kanatayori-no-koe", "english": "Voice from Afar", "skill": "", "cost": "2", "range": "", "type": "Weapon", "desc": "May be used when a member of a Gedo clan or someone's Follower uses a ninpo. Perform an Apparel check, and on a success, you may negate that used ninpo. This effect may only be used once per Cycle if in a drama scene or once per round if in combat. Those with the Blacksmith background may create this Youma weapon by consuming the corpse of a Youma with Beastmastery or Kotodama as a material.", "tags": ["Youma", "Weapon", "Hunt"]},
+{"jp": "\u7363\u5fc3\u9999", "roma": "juushinkou", "english": "Animalistic Scent", "skill": "", "cost": "2", "range": "", "type": "Weapon", "desc": "This weapon may be used in combat during your turn. Select one character that appears in this scene as the target, and they make an Olfaction check. On a success, you may give the target either the Murderous Intent or Devotion Bond towards you (if they already have a Bond towards you it is changed to either of these). This lasts until the end of combat. This may only be used once per round. Those with the Blacksmith background can create this weapon by consuming the corpse of a Youma with the Olfaction or Kunoichi (Seduction) skills.", "tags": ["Youma", "Weapon", "Hunt"]},
+{"jp": "\u6bdb\u91dd", "roma": "kebari", "english": "Nettles", "skill": "", "cost": "3", "range": "", "type": "Weapon", "desc": "The owner of this weapon may use the Ranged Attack ninpo. The skill check for Ranged Attack is determined when acquiring the prize. Characters who take at least 1 Ranged Combat damage from this attack have their Fumble score increased by 1 until the end of combat. This does not stack with other effects that raise Fumble score.", "tags": ["Youma", "Weapon", "Hunt"]},
+{"jp": "\u7ffc\u624b", "roma": "yokushu", "english": "Winged Hands", "skill": "", "cost": "3", "range": "", "type": "Weapon", "desc": "The owner of this weapon may use this ability when targeted by an attack. The user of this ability is treated as being 1 Range further away. This effect may be used once each time targeted by an attack. Those with the Blacksmith Background may create this weapon by consuming one Youma corpse with the Aerial Arts or Transformation skill.", "tags": ["Youma", "Weapon", "Hunt"]},
+{"jp": "\u9b54\u738b\u773c", "roma": "maougan", "english": "Demonic Gaze", "skill": "", "cost": "4", "range": "", "type": "Weapon", "desc": "The owner of this weapon may use the Ranged Attack ninpo. The skill check for Ranged Attack becomes the Binding skill. Instead of dealing damage with this Ranged Attack, the owner of this weaopn may instead nulify the Youma Death Condition for this round. This weapon is destroyed when using this ability. If the owner of this weapon is of the Togame (sub-clan) or Kuro-habaki (Ancient sub-clan) then its maintenance cost is halved.", "tags": ["Youma", "Weapon", "Hunt"]},
+{"jp": "\u9022\u9b54\u6642", "roma": "ouma-ga-toki", "english": "When-We-Hunt", "skill": "None", "cost": "0", "range": "-", "type": "Support", "desc": "May be used when you are the Scene Player in a Drama scene. Roll 2D6 to select a random skill in the Martial Arts category. All characters other than the user of this ninpo may make the designated skill check. On a failure, they take 1 Close Combat damage. On a success, they gain 2 Life Points and slots (maximum of 6).", "tags": ["Youma", "Hunt", "Ninpo"]},
+{"jp": "\u795e\u96a0", "roma": "kami-gakushi", "english": "Spirited Away", "skill": "None", "cost": "0", "range": "-", "type": "Support", "desc": "May be used on your turn. Roll 2D6 to select a random skill in the Scheming category, then select any character as the target. The target makes the designated skill check. On a failure, they gain the Missing in Action status ailment. This ninpo may target characters who do not appear in the current scene.", "tags": ["Youma", "Hunt", "Ninpo"]},
+{"jp": "\u72c2\u9aa8", "roma": "kyoukotsu", "english": "Crazybones", "skill": "None", "cost": "0", "range": "-", "type": "Support", "desc": "May be used when you use an Attack type ninpo. The range of that ninpo is changed to \"all characters with Plot higher than the user of this ninpo\".", "tags": ["Youma", "Hunt", "Ninpo"]},
+{"jp": "\u6728\u9b42", "roma": "kodama", "english": "Kodama", "skill": "None", "cost": "0", "range": "-", "type": "Support", "desc": "May be used when you are the Scene player in a Drama scene. Select one character with a Bond towards you as the target. The target takes 1 point of Close Combat damage.", "tags": ["Youma", "Hunt", "Ninpo"]},
+{"jp": "\u4ed8\u55aa\u795e", "roma": "tsukumogami", "english": "Artifact Spirit", "skill": "None", "cost": "0", "range": "-", "type": "Support", "desc": "May be used in place of an attack during combat. Roll 2D6 to select a random skill in the Technology category. Select any number of characters participating in the current combat. That character makes the designated skill check. If it fails, they gain the Paralysis status ailment.", "tags": ["Youma", "Hunt", "Ninpo"]},
+{"jp": "\u751f\u5265", "roma": "namahage", "english": "Scalper", "skill": "None", "cost": "0", "range": "-", "type": "Support", "desc": "May be used in combat when you successfully attack and deal damage to an opponent. Roll 2D6 to select a random Sorcery skill. All characters that have been dealt damage by your attack are the target. The target(s) make the designated skill check. On a failure, they lose access to one learned Equip-type ninpo. This effect lasts until the end of combat, and does not stack.", "tags": ["Youma", "Hunt", "Ninpo"]},
+{"jp": "\u9d7a", "roma": "nue", "english": "Nue", "skill": "None", "cost": "0", "range": "-", "type": "Support", "desc": "May be used in combat in place of your attack. Select one of your Ohgi. You may change that Ohgi to the Area Attack effect (treat Information on your Ohgi as the same before and after this effect. All previous effects by your Ohgi are nullified).", "tags": ["Youma", "Hunt", "Ninpo"]},
+{"jp": "\u91ce\u887e", "roma": "nobusuma", "english": "Flying Squirrel", "skill": "None", "cost": "0", "range": "-", "type": "Support", "desc": "May be used when you take Ranged Combat damage from any characters who do not share your Plot score. That Ranged Combat damage becomes 0.", "tags": ["Youma", "Hunt", "Ninpo"]},
+{"jp": "\u9707\u3005", "roma": "buruburu", "english": "Shudder", "skill": "None", "cost": "0", "range": "-", "type": "Support", "desc": "May be used on your turn in combat. Roll 2D6 and select a random Strategy skill. Select any number of characters in the current combat as the target. Those characters must make the designated skill check or take Backlash. Those who attempt this check gain a +2 modifier to this roll if they know the Secret of this ninpo's owner. This ninpo may only be used 3 times each session.", "tags": ["Youma", "Hunt", "Ninpo"]},
+{"jp": "\u898b\u8d8a", "roma": "mikoshi", "english": "See-Through", "skill": "None", "cost": "0", "range": "-", "type": "Support", "desc": "May be used in place of an attack during combat. The user is the target. For the rest of this combat, all of your attack ninpo gain +1 range and may deal 1 additional Range Combat damage. This effect does not stack.", "tags": ["Youma", "Hunt", "Ninpo"]},
+{"jp": "\u591c\u96c0", "roma": "yosuzume", "english": "Nightingale", "skill": "None", "cost": "0", "range": "-", "type": "Support", "desc": "May be used when you perform a skill check with any support ninpo. That skill check is an automatic success (but not a Special. If needed the result becomes 10).", "tags": ["Youma", "Hunt", "Ninpo"]},
+{"jp": "\u731f\u72ac", "roma": "ryouken", "english": "Hunting Dog", "skill": "None", "cost": "0", "range": "-", "type": "Support", "desc": "May be used in combat in place of an attack. Change your Plot score to any value you wish, and use an attack ninpo. After finalizing the effects of that ninpo, you may no longer attack for the rest of this combat.", "tags": ["Youma", "Hunt", "Ninpo"]},
+{"jp": "\u8352\u5410", "roma": "ara-habaki", "english": "Troll Spit", "skill": "None", "cost": "0", "range": "-", "type": "Equip", "desc": "May be used after someone other than the owner of this ninpo uses Critical Hit, Area Attack, or Dark Interference. The user of the Ohgi is the target of this ninpo. On a successful Ohgi Break check, the target takes 2 Close Combat damage.", "tags": ["Youma", "Hunt", "Ninpo"]},
+{"jp": "\u9b3c\u706b", "roma": "onibi", "english": "Devilfire", "skill": "None", "cost": "0", "range": "-", "type": "Equip", "desc": "After characters who do not have this ninpo resolve any attacks against the owner of this ninpo, the attacking character must make a Pyromancy check. On a failure they take 1 Ranged Combat damage.", "tags": ["Youma", "Hunt", "Ninpo"]},
+{"jp": "\u6028\u970a", "roma": "onryou", "english": "Poltergeist", "skill": "None", "cost": "0", "range": "-", "type": "Equip", "desc": "While the Secret of this ninpo's owner remains unrevealed, all Life Point recovery effects are halved.", "tags": ["Youma", "Hunt", "Ninpo"]},
+{"jp": "\u5451\u53e3", "roma": "donkou", "english": "Thirst", "skill": "None", "cost": "0", "range": "-", "type": "Equip", "desc": "May be used when someone other than the owner of this ninpo in the current scene uses Immortal Body, Total Defense, or Total Success. If an Ohgi Break check against that Ohgi is successful, the owner of this ninpo recovers 2 Life Points.", "tags": ["Youma", "Hunt", "Ninpo"]},
+{"jp": "\u767e\u773c", "roma": "hyakume", "english": "All-Vision", "skill": "None", "cost": "0", "range": "-", "type": "Equip", "desc": "Characters who know this ninpo automatically succeed at Insight checks. Also, Ohgi Break checks this character performs gain a +2 bonus.", "tags": ["Youma", "Hunt", "Ninpo"]},
+{"jp": "\u86ed\u5b50", "roma": "hiruko", "english": "Leecher", "skill": "None", "cost": "0", "range": "-", "type": "Equip", "desc": "Characters who know this ninpo may reduce the damage of Critical Hit and Area Attack ninpo by 1.", "tags": ["Youma", "Hunt", "Ninpo"]}
+	]
+}
+
+
+
+    window.mobileCheck = function() {
+        let check = false;
+        if (navigator.userAgent.indexOf("Mobile") != -1) { 
+            check = true;
+        }
+        return check;
+    };
+
+    class NinpouBox { 
+        constructor(name, jp, roma, type, range, cost, skill, description, tags) {
+            this.name = name; 
+            if (this.name == "") {
+                this.name = jp + " (" + roma + ")";
+            }
+            this.type = type;
+            this.range = range;
+            this.cost = cost;
+            this.skill = skill;
+            this.description = description;
+            this.tags = tags;
+
+            const newDiv = document.createElement('div');
+            newDiv.classList.add("ninpou-box");
+
+            const name_div = document.createElement('div');
+            name_div.classList.add("ninpou-name");
+            name_div.innerText = this.name; // from dat
+            name_div.addEventListener("mouseover", function(){
+                name_div.style.color = "#ff2";
+                name_div.style.padding = "1.5px";
+                name_div.innerText = jp + " (" + roma + ")";
+                
+            });
+            name_div.addEventListener("mouseleave", function() { 
+                name_div.style.color = "#fff";
+                name_div.style.padding = "5px";
+                if (name == ""){
+                    // do nothing
+                }
+                else 
+                    name_div.innerText = name;
+                tags.forEach(t=>{
+                    if(t=="Hasuba"){name_div.innerText += " (Hasuba)";}
+                    else if(t=="Eng"){name_div.style.color="#aaf";}
+                    else if(t=="Kurama"){name_div.innerText += " (Kurama)";}
+                    else if(t=="Lost"){name_div.innerText += " (Lost Ones)";}
+                    else if(t=="Hirasaka"){name_div.innerText += " (Hirasaka)";}
+                    else if(t=="Otogi"){name_div.innerText += " (Otogi)";}
+                    else if(t=="Oni"){name_div.innerText += " (Oni)";}
+                    else if(t=="Ancient"){name_div.innerText += " (Sengoku)";}
+                    else if(t=="Bloodlink"){name_div.innerText += " (Bloodlink)";}
+                    else if(t=="Hunt"){name_div.innerText += " (Hunt)";}
+                })
+                
+            })
+            const desc = document.createElement('div');
+            desc.classList.add("ninpou-desc");
+            desc.innerText = this.description;
+            
+            this.tags.forEach(t => {
+                
+                if(t=="Hasuba"){desc.innerText += " [Hasuba Ninja Army clan only]"; name_div.innerText += " (Hasuba)";}
+                else if(t=="Kurama"){desc.innerText += " [Kurama Shin Clan only]"; name_div.innerText += " (Kurama)";}
+                else if(t=="Lost"){desc.innerText += " [Lost Ones clan only]"; name_div.innerText += " (Lost Ones)";}
+                else if(t=="Ones"){;}
+                else if(t=="Hirasaka"){desc.innerText += " [Hirasaka Agency clan only]"; name_div.innerText += " (Hirasaka)";}
+                else if(t=="Otogi"){desc.innerText += " [Otogi Private Academy clan only]"; name_div.innerText += " (Otogi)";}
+                else if(t=="Oni"){desc.innerText += " [Oni Bloodline clan only]"; name_div.innerText += " (Oni)";}
+                else if(t=="Ancient"){desc.innerText += " [Ancient clans / Sengoku only]"; name_div.innerText += " (Sengoku)";}
+                else if(t=="Bloodlink"){desc.innerText += " [Bloodlink Ninpo]"; name_div.innerText += " (Bloodlink)";}
+                else if(t=="Ryuha"){;}
+				//else if(t=="Hunt"){desc.innerText += " [Demon Hunt Ninpo]"; name_div.innerText += " (Hunt)";}
+                else if(t=="Hiden"){desc.innerText += " [Secret Ninpo]"}
+                else if(t=="World"){;}
+                else if(t=="Ninja"){;}
+                else if(t=="Weapon"){desc.innerText += " [Weapon]";}
+                else if(t=="Hunt"){;}
+                else if(t=="Youma"){;}
+                else if(t=="Ninpo"){desc.innerText += " [Youma only]";}
+                else if(t=="Formers"){desc.innerText += " [Former School Bldg Mgmt sub-clan]";}
+                else if(t=="StartBook-A"){desc.innerText+=" [StartBook-A]";}
+                else if(t=="Alliance"){desc.innerText += " [World Ninja Alliance sub-clan]"}
+                else if(t=="Gedo"){desc.innerText += " [Gedo Clans]";}
+                else { if(t!="") desc.innerText += " [" + t + " sub-clan]";}
+            });
+            
+            newDiv.appendChild(name_div);
+
+            const sh_type = document.createElement('div');
+            sh_type.classList.add("subheading");
+            sh_type.innerText = "Type";
+            newDiv.appendChild(sh_type);
+
+            const type_div = document.createElement('div');
+            type_div.classList.add("ninpou-type")
+            type_div.innerText = this.type; // from dat 
+            newDiv.appendChild(type_div);
+
+            if(this.range != ""){
+                const sh_range = document.createElement('div');
+                sh_range.classList.add("subheading");
+                sh_range.innerText = "Range";
+                newDiv.appendChild(sh_range);
+
+                const range_div = document.createElement('div');
+                range_div.classList.add("ninpou-range-amt")
+                range_div.innerText = this.range; // from dat 
+                newDiv.appendChild(range_div);
+            }
+            const sh_cost = document.createElement('div');
+            sh_cost.classList.add("subheading");
+            sh_cost.innerText = "Cost";
+            newDiv.appendChild(sh_cost);
+
+            const cost_div = document.createElement('div');
+            cost_div.classList.add("ninpou-cost-amt")
+            cost_div.innerText = this.cost; // from dat 
+            newDiv.appendChild(cost_div);
+
+            const _br = document.createElement('br')
+            newDiv.appendChild(_br);
+
+            if(this.skill != ""){
+                const sh_skill = document.createElement('div');
+                sh_skill.classList.add("subheading");
+                sh_skill.innerText = "Skill";
+                newDiv.appendChild(sh_skill);
+
+                newDiv.append(this.skill);
+            }
+            const _br2 = document.createElement('br')
+            newDiv.appendChild(_br2);
+
+            
+            newDiv.appendChild(desc);
+
+            this.div = newDiv;
+        }
+    }
+
+    const gedoChk = document.getElementById("chkGedo");
+    gedoChk.addEventListener("change", () => { 
+        RefreshDisplay();
+    })
+    gedoChk.checked = true;
+
+    const youmaChk = document.getElementById("chkYouma");
+    youmaChk.addEventListener("change", () => { 
+        RefreshDisplay();
+    })
+    youmaChk.checked = true;
+
+    const weaponsChk = document.getElementById("chkWeapons");
+    weaponsChk.addEventListener("change", () => { 
+        RefreshDisplay();
+    })
+    weaponsChk.checked = true;
+
+
+    function RefreshDisplay() { 
+		let visible_count = 0;
+		let total_count = NinpoJiten.jiten.length;
+
+        document.getElementById("ninpo_display").innerHTML = "";
+
+        NinpoJiten.jiten.forEach(element => {
+            const testbox = new NinpouBox(element.english, element.jp, element.roma,
+                element.type, element.range, element.cost, 
+                element.skill, element.desc, element.tags
+            );
+            const spc = document.querySelector("#ninpo_display");
+            
+            let safe = false;
+            for(let i = 0; i < testbox.tags.length; i++){
+                let t = testbox.tags[i];
+                //console.log(t);
+                if(t == "Gedo"){
+                    if(gedoChk.checked) safe = true;
+                    //console.log(t);
+                }
+                else if(t == "Ninpo"){
+                    if(youmaChk.checked) safe = true;
+                }
+                else if(t == "Weapon"){
+                    if(weaponsChk.checked) safe = true;
+                }
+
+                //safe = true;
+            }
+            
+                //*/
+            // if safe, append to the visible list
+            if(safe){
+                spc.appendChild(testbox.div);
+				visible_count++;
+            } else { 
+                //console.log(testbox.name)
+            }
+        });
+		document.getElementById("item_count").innerText = "Total Ninpo: " + visible_count + " (of " + total_count + ")";
+    }
+    
+    RefreshDisplay();
+
+    function getStyleSheet(unique_title) {
+        for (const sheet of document.styleSheets) {
+            //console.log(sheet.title);    
+            if (sheet.title === unique_title) {
+                return sheet;
+            }
+        }
+        return null; // Return null if no stylesheet with the given title is found
+    }
+    function changeStylesheetRule(stylesheet, selector, property, value) {
+        // Make the strings lowercase
+        selector = selector.toLowerCase();
+        property = property.toLowerCase();
+        value = value.toLowerCase();
+        
+        // Change it if it exists
+        for(var i = 0; i < stylesheet.cssRules.length; i++) {
+            var rule = stylesheet.cssRules[i];
+            if(rule.selectorText === selector) {
+                rule.style[property] = value;
+                return;
+            }
+        }
+    
+        // Add it if it does not
+        stylesheet.insertRule(selector + " { " + property + ": " + value + "; }", 0);
+    }
+
+    if(window.mobileCheck()){
+        console.log("mobile detected");
+        document.body.style.transform = "scale(3.5)";
+        document.body.style.transformOrigin = "0 0";
+        document.body.style.maxWidth = window.innerWidth / 4;
+    } else { 
+        changeStylesheetRule(document.styleSheets[0], ".ninpou-box", "float", "left");
+        //console.log(document.body.style);
+        document.body.style.float = "left";
+    }
+
+    const urlParams = new URLSearchParams(window.location.search);
+    for (const [key, value] of urlParams) {
+        //console.log(`${key}: ${value}`);
+        if(key == "s"){
+            const e = document.getElementById("searchBox");
+            e.value = value;
+            e.scrollIntoView({ behavior: 'smooth', block: 'start' }); 
+            RefreshDisplay();
+        }
+        
+    }
+    
+    //console.log(document.styleSheets[0]);
+</script>
