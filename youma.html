@@ -122,11 +122,11 @@
         <h1>SGPedia</h1>
         <h2>Shinobigami Ninpo-Jiten</h2>
         <font size="1"><a href="mailto:sgpedia@twinngames.com">Contact</a> || <a href="https://ko-fi.com/bent86">Ko-Fi</a> || <a href="https://docs.google.com/spreadsheets/d/1tBcmsQymR8zDugVFaxLmBuc8RL5R2sWtoqnVOotY9f8/edit?usp=sharing">Google Sheets Version</a><br>
-        Last updated: Jul 22 2026 (added most of Youma page)</font><br><br>
+        Last updated: Aug 29 2026 (small fixes, added Prize tables to Scenarios page)</font><br><br>
     </center>
 	<div id="navigation">
         <center>
-            <button type="button" class="nav-button">All Ninpo</button>
+            <a href="ninpo.html"><button type="button" class="nav-button">All Ninpo</button></a>
             <a href="backgrounds.html"><button type="button" class="nav-button">Backgrounds</button></a>
             <a href="enemies.html"><button type="button" class="nav-button">Enemies</button></a>
             <a href="regulations.html"><button type="button" class="nav-button">Regulations</button></a>
@@ -157,7 +157,7 @@
         <br>
         Given the unpredictability of Shinobigami sessions, you may determine that a Youma, even if not defeated, has been "temporarily sealed away" thanks to the efforts of the players. For instance, if a Youma's Life Points have been reduced to 0 but it is impossible to meet its weakness condition this session, it might be a good idea to give the players a victory and bring the Youma back next session.
         <br><br>There are two main types of <b>Boss Youma</b>, which are <b>Feral</b> and <b>Legion</b>. 
-        <br><br><b>Feral</b> types generally act on their own and do not have associations outside of servants and underlings. They gain an <b>additional attack</b> opportunity in combat after resolving Plot 0 characters (or <b>two additional attacks</b> if they are High-class). They can also attempt a free check at the end of each cycle/combat round of any skill of the GMs choosing to <b>recover from any Status Ailments</b>.
+        <br><br><b>Feral</b> types generally act on their own and do not have associations outside of servants and underlings. They gain an <b>additional attack</b> opportunity in combat after resolving Plot 0 characters (or <b>two additional attacks</b> if they are High-grade). They can also attempt a free check at the end of each cycle/combat round of any skill of the GMs choosing to <b>recover from any Status Ailments</b>.
         <br><br><b>Legion</b> types can call the aid of other Youma. At the end of each round, if they have <b>less than 3 allies</b>, they can summon 1 of a pre-selected low-grade Youma type (called <b>Reinforcements</b>). Additionally, Legion may select one other low-grade (if mid-grade) or one mid-grade (if high-grade) Youma type as their <b>Vanguard</b>. Vanguard units have 1 additional Life Point and 1 additional ninpo. 
         <br><br>Youma ninpo <b>may only be used by Youma, not by PCs.</b>
         <br><br><h2>Dark Form</h2>
@@ -193,11 +193,12 @@ Youma Ninpo List A: 1) Shudder; 2) Spirited Away; 3) Nightingale; 4) Hunting Dog
 Youma Ninpo List B: 1) Flying Squirrel; 2) Artifact Spirit; 3) See-Through; 4) Kodama; 5) Nue; 6) Scalper<br>
 Youma Ninpo List C: 1) All-Vision; 2) Thirst; 3) Troll Spit; 4)  Poltergeist; 5) Devilfire; 6) Leecher<br>
         <br><h2>Youma Weapons</h2>
-        <b>Weapons</b> are specific special equipment that can either be crafted by those with certain Backgrounds (like the Blacksmith) or are acquired during Youma Hunt missions.<br>
+        <b>Weapons</b> are specific special equipment that can either be crafted by those with certain Backgrounds (like the Blacksmith) or are acquired during Youma Hunt missions.<br><br>
+        Youma weapons are most often <b>Prizes</b> awarded from combat or completing a certain objective.
         <br>Youma Weapons, <b>unless their maintenance cost is paid</b> in merit/experience points at the end of each session, are lost and are not usable next session.<br><br>
         <h2>Gedo Clans</h2>
         The <b>Gedo clans</b>, or cabal clans, are specific clans, often of Youma or related ninja, that are exclusively for enemy NPCs.<br>
-        <b>WIP</b><br><br>
+        <br><br>
         <hr>
     <div id="controls">
         <input type="checkbox" id="chkGedo" />Show Gedo clan ninpo<br>
@@ -317,18 +318,6 @@ Youma Ninpo List C: 1) All-Vision; 2) Thirst; 3) Troll Spit; 4)  Poltergeist; 5)
                 }
                 else 
                     name_div.innerText = name;
-                tags.forEach(t=>{
-                    if(t=="Hasuba"){name_div.innerText += " (Hasuba)";}
-                    else if(t=="Eng"){name_div.style.color="#aaf";}
-                    else if(t=="Kurama"){name_div.innerText += " (Kurama)";}
-                    else if(t=="Lost"){name_div.innerText += " (Lost Ones)";}
-                    else if(t=="Hirasaka"){name_div.innerText += " (Hirasaka)";}
-                    else if(t=="Otogi"){name_div.innerText += " (Otogi)";}
-                    else if(t=="Oni"){name_div.innerText += " (Oni)";}
-                    else if(t=="Ancient"){name_div.innerText += " (Sengoku)";}
-                    else if(t=="Bloodlink"){name_div.innerText += " (Bloodlink)";}
-                    else if(t=="Hunt"){name_div.innerText += " (Hunt)";}
-                })
                 
             })
             const desc = document.createElement('div');
